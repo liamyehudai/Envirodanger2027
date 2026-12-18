@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Faculty Content Review &amp; To-Do List — Stories of Environmental and Climate Justice</title>
+	<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to review checklist</a>
+
+	<header class="app-header">
+		<div class="container app-header__inner">
+			<div class="app-header__brand">
+				<span class="app-eyebrow">Stony Brook University · Envirodangers 2027</span>
+				<h1>Faculty Content Review &amp; To-Do Checklist</h1>
+				<p class="app-subtitle">
+					Compiled from the Unfinished Components, Dead-Link &amp; Iframe, Media Library, and Editorial Revision audits for
+					<strong>Prof. Christopher Sellers</strong> &amp; <strong>Prof. Mark Chambers</strong>. Highest-priority items are color-coded and pinned to the top.
+				</p>
+			</div>
+
+			<div class="app-header__progress" aria-label="Overall review progress">
+				<div class="progress-ring-card">
+					<div class="progress-numbers">
+						<span id="stat-done-count" class="progress-big">0</span>
+						<span class="progress-of">of <span id="stat-total-count">32</span> done</span>
+					</div>
+					<div class="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar" aria-label="Checklist completion percentage">
+						<div class="progress-bar-fill" id="progress-bar-fill"></div>
+					</div>
+					<p class="progress-meta" id="progress-meta-text">0% resolved · 0 in progress</p>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<section class="priority-strip" aria-label="Filter by priority tier">
+		<div class="container priority-strip__grid">
+			<button type="button" class="p-card p-card--all is-selected" data-priority-filter="all" aria-pressed="true">
+				<span class="p-card__badge">ALL</span>
+				<strong class="p-card__count" id="count-all">0</strong>
+				<span class="p-card__label">All Review Items</span>
+			</button>
+
+			<button type="button" class="p-card p-card--p1" data-priority-filter="p1" aria-pressed="false">
+				<span class="p-card__badge">P1 · CRITICAL</span>
+				<strong class="p-card__count" id="count-p1">0</strong>
+				<span class="p-card__label">Broken / Placeholders / Urgent</span>
+			</button>
+
+			<button type="button" class="p-card p-card--p2" data-priority-filter="p2" aria-pressed="false">
+				<span class="p-card__badge">P2 · HIGH</span>
+				<strong class="p-card__count" id="count-p2">0</strong>
+				<span class="p-card__label">Incomplete Content &amp; Dead Links</span>
+			</button>
+
+			<button type="button" class="p-card p-card--p3" data-priority-filter="p3" aria-pressed="false">
+				<span class="p-card__badge">P3 · MEDIUM</span>
+				<strong class="p-card__count" id="count-p3">0</strong>
+				<span class="p-card__label">Archive &amp; Seminar Gaps</span>
+			</button>
+
+			<button type="button" class="p-card p-card--p4" data-priority-filter="p4" aria-pressed="false">
+				<span class="p-card__badge">P4 · POLISH</span>
+				<strong class="p-card__count" id="count-p4">0</strong>
+				<span class="p-card__label">Copy-Edits &amp; Media Metadata</span>
+			</button>
+		</div>
+	</section>
+
+	<main id="main-content" class="container app-main">
+		<section class="controls-panel" aria-label="Search, filter, and tools">
+			<div class="controls-row controls-row--primary">
+				<div class="control-group control-group--search">
+					<label for="search-input">Search tasks, pages, or keywords</label>
+					<input id="search-input" type="search" placeholder="e.g. Port Arthur, PFAS, xxx, Sewanhaka, NEJAC, portrait..." autocomplete="off" />
+				</div>
+
+				<div class="control-group">
+					<label for="category-filter">Category</label>
+					<select id="category-filter">
+						<option value="all">All Categories</option>
+						<option value="Placeholders & Blank Sections">Placeholders &amp; Blank Sections</option>
+						<option value="Broken Maps & Links">Broken Maps &amp; Links</option>
+						<option value="Long Island Study">Long Island Study (HIS 396.03)</option>
+						<option value="Oral Histories & Seminars">Oral Histories &amp; Seminars</option>
+						<option value="Editorial & Fact-Checks">Editorial &amp; Fact-Checks</option>
+						<option value="Media & Archive">Media &amp; Archive</option>
+					</select>
+				</div>
+
+				<div class="control-group">
+					<label for="status-filter">Status</label>
+					<select id="status-filter">
+						<option value="all">All Statuses</option>
+						<option value="open">Open (To Review + In Progress)</option>
+						<option value="todo">To Review Only</option>
+						<option value="in-progress">In Progress Only</option>
+						<option value="done">Approved / Done Only</option>
+					</select>
+				</div>
+
+				<div class="control-group">
+					<label for="owner-filter">Lead / Role</label>
+					<select id="owner-filter">
+						<option value="all">All Roles</option>
+						<option value="Faculty Decision">Faculty Decision</option>
+						<option value="Faculty / Author">Faculty / Author</option>
+						<option value="Student / RA">Student / RA</option>
+						<option value="Faculty + Web">Faculty + Web</option>
+					</select>
+				</div>
+			</div>
+
+			<div class="controls-row controls-row--secondary">
+				<div class="controls-toggles">
+					<label class="toggle-check">
+						<input type="checkbox" id="sink-done-toggle" checked />
+						<span>Move completed items to bottom</span>
+					</label>
+					<button type="button" class="btn btn--ghost btn--sm" id="expand-all-btn">Expand All Details</button>
+					<button type="button" class="btn btn--ghost btn--sm" id="collapse-all-btn">Collapse All</button>
+					<button type="button" class="btn btn--ghost btn--sm" id="reset-filters-btn">Clear Filters</button>
+				</div>
+
+				<div class="controls-actions">
+					<button type="button" class="btn btn--primary btn--sm" id="open-add-modal-btn">+ Add Item</button>
+					<button type="button" class="btn btn--secondary btn--sm" id="export-md-btn">Export Summary (.md)</button>
+					<button type="button" class="btn btn--secondary btn--sm" id="export-json-btn">Save Backup (.json)</button>
+					<label class="btn btn--secondary btn--sm file-upload-btn">
+						Load Backup
+						<input type="file" id="import-json-input" accept="application/json,.json" hidden />
+					</label>
+					<button type="button" class="btn btn--secondary btn--sm" id="print-btn">Print / PDF</button>
+				</div>
+			</div>
+
+			<div class="controls-row controls-row--baseurl">
+				<label for="base-url-input" class="baseurl-label">Preview Site Base URL:</label>
+				<input id="base-url-input" type="url" value="http://envirodangers.ddev.site" placeholder="https://username.github.io/Envirodangers2027" />
+				<span class="baseurl-hint">Links on every card update automatically (use your DDEV URL locally or your GitHub Pages URL once live).</span>
+			</div>
+		</section>
+
+		<div class="results-bar">
+			<p id="results-live-status" role="status" aria-live="polite">Showing 32 items sorted by priority (Critical → Polish).</p>
+			<button type="button" class="btn-link-danger" id="reset-progress-btn">Reset All Checkboxes &amp; Notes</button>
+		</div>
+
+		<div id="task-list" class="task-list" aria-label="Prioritized faculty review tasks"></div>
+
+		<div id="empty-state" class="empty-state" hidden>
+			<h2>No matching review items</h2>
+			<p>Try clearing your search text or switching the priority, category, or status filters.</p>
+			<button type="button" class="btn btn--primary" id="empty-reset-btn">Show All Items</button>
+		</div>
+	</main>
+
+	<!-- Accessible Add Custom Task Dialog -->
+	<dialog id="add-task-dialog" class="modal-dialog" aria-labelledby="add-dialog-title">
+		<form id="add-task-form" class="modal-form" method="dialog">
+			<div class="modal-header">
+				<h2 id="add-dialog-title">Add Custom Faculty Review Item</h2>
+				<button type="button" class="modal-close" id="close-add-modal-btn" aria-label="Close dialog">&times;</button>
+			</div>
+
+			<div class="modal-body">
+				<div class="form-field">
+					<label for="new-title">Task Title <span aria-hidden="true">*</span></label>
+					<input id="new-title" name="title" type="text" required placeholder="e.g. Confirm final Port Arthur survey PDF title" />
+				</div>
+
+				<div class="form-grid-2">
+					<div class="form-field">
+						<label for="new-priority">Priority Tier</label>
+						<select id="new-priority" name="priority">
+							<option value="p1">P1 · Critical (Red)</option>
+							<option value="p2" selected>P2 · High (Amber)</option>
+							<option value="p3">P3 · Medium (Cobalt)</option>
+							<option value="p4">P4 · Polish (Emerald)</option>
+						</select>
+					</div>
+
+					<div class="form-field">
+						<label for="new-category">Category</label>
+						<select id="new-category" name="category">
+							<option value="Placeholders & Blank Sections">Placeholders &amp; Blank Sections</option>
+							<option value="Broken Maps & Links">Broken Maps &amp; Links</option>
+							<option value="Long Island Study">Long Island Study (HIS 396.03)</option>
+							<option value="Oral Histories & Seminars">Oral Histories &amp; Seminars</option>
+							<option value="Editorial & Fact-Checks" selected>Editorial &amp; Fact-Checks</option>
+							<option value="Media & Archive">Media &amp; Archive</option>
+						</select>
+					</div>
+				</div>
+
+				<div class="form-grid-2">
+					<div class="form-field">
+						<label for="new-owner">Lead / Role</label>
+						<select id="new-owner" name="owner">
+							<option value="Faculty Decision">Faculty Decision</option>
+							<option value="Faculty / Author" selected>Faculty / Author</option>
+							<option value="Student / RA">Student / RA</option>
+							<option value="Faculty + Web">Faculty + Web</option>
+						</select>
+					</div>
+
+					<div class="form-field">
+						<label for="new-page">Affected Page Path (optional)</label>
+						<input id="new-page" name="pagePath" type="text" placeholder="/about/" />
+					</div>
+				</div>
+
+				<div class="form-field">
+					<label for="new-summary">What Needs Review <span aria-hidden="true">*</span></label>
+					<textarea id="new-summary" name="summary" rows="3" required placeholder="Describe the issue or decision needed..."></textarea>
+				</div>
+
+				<div class="form-field">
+					<label for="new-action">Recommended Action (optional)</label>
+					<textarea id="new-action" name="recommendedAction" rows="2" placeholder="Suggested next step or options..."></textarea>
+				</div>
+			</div>
+
+			<div class="modal-footer">
+				<button type="button" class="btn btn--secondary" id="cancel-add-modal-btn">Cancel</button>
+				<button type="submit" class="btn btn--primary">Add to Checklist</button>
+			</div>
+		</form>
+	</dialog>
+
+	<footer class="app-footer">
+		<div class="container">
+			<p>
+				<strong>Stories of Environmental and Climate Justice</strong> · Faculty Content Review Tracker ·
+				Progress &amp; faculty notes are saved automatically in your browser (use <em>Save Backup (.json)</em> to share decisions across computers).
+			</p>
+		</div>
+	</footer>
+
+	<script src="./app.js"></script>
+</body>
+</html>

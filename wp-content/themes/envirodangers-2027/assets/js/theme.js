@@ -1,0 +1,318 @@
+/**
+ * Envirodangers 2027 — Progressive Accessibility & Reliable On-Demand Translation
+ * Zero heavy third-party plugins: loads Google Translate cleanly on demand and
+ * reliably restores pristine original language without DOM/cookie glitches.
+ */
+(function () {
+	'use strict';
+
+	// 1. Capture original page language ONCE before Google Translate ever mutates <html lang>
+	const switcherEl = document.querySelector('.ed-lang-switcher');
+	const ORIGINAL_LANG = (
+		(switcherEl && switcherEl.getAttribute('data-original-lang')) ||
+		document.documentElement.getAttribute('lang') ||
+		'en'
+	)
+		.slice(0, 2)
+		.toLowerCase();
+
+	let gtScriptAdded = false;
+	let pendingLang = null;
+
+	function announce(msg) {
+		const el = document.querySelector('[data-ed-translate-status]');
+		if (el) {
+			el.textContent = msg;
+		}
+	}
+
+	function getCookie(name) {
+		const match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+		return match ? decodeURIComponent(match[1]) : '';
+	}
+
+	function getActiveTranslatedLang() {
+		const val = getCookie('googtrans');
+		if (!val) return '';
+		// Format is /source/target e.g. /en/es or /auto/es
+		const parts = val.split('/').filter(Boolean);
+		return parts.length >= 2 ? parts[1] : '';
+	}
+
+	function getDomainVariants() {
+		const host = window.location.hostname;
+		const variants = ['', host, '.' + host];
+		const parts = host.split('.');
+		// Also include parent domains (e.g. .ddev.site, .stonybrook.edu) where Google Translate sets cookies
+		for (let i = 1; i < parts.length - 1; i++) {
+			variants.push('.' + parts.slice(i).join('.'));
+		}
+		return Array.from(new Set(variants));
+	}
+
+	function clearGoogTransCookies() {
+		const domains = getDomainVariants();
+		domains.forEach(function (dom) {
+			const domPart = dom ? '; domain=' + dom : '';
+			document.cookie = 'googtrans=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/' + domPart;
+			document.cookie = 'googtrans=; max-age=0; path=/' + domPart;
+		});
+	}
+
+	function setGoogTransCookie(targetLang) {
+		clearGoogTransCookies();
+		const value = '/' + ORIGINAL_LANG + '/' + targetLang;
+		document.cookie = 'googtrans=' + value + '; path=/; SameSite=Lax';
+		const host = window.location.hostname;
+		if (host && host.includes('.')) {
+			document.cookie = 'googtrans=' + value + '; path=/; domain=' + host + '; SameSite=Lax';
+		}
+	}
+
+	function setActiveUI(lang) {
+		const active = lang || ORIGINAL_LANG;
+		document.querySelectorAll('[data-ed-translate]').forEach(function (btn) {
+			const isMatch = btn.getAttribute('data-ed-translate') === active;
+			btn.classList.toggle('is-active', isMatch);
+			btn.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+		});
+		const select = document.querySelector('[data-ed-translate-select]');
+		if (select) {
+			if (active === ORIGINAL_LANG && !getActiveTranslatedLang()) {
+				select.value = '';
+			} else {
+				select.value = active;
+			}
+		}
+	}
+
+	function applyComboValue(targetLang) {
+		const combo = document.querySelector('.goog-te-combo');
+		if (!combo) return false;
+		// Verify option exists before selecting
+		const hasOption = Array.from(combo.options).some(function (opt) {
+			return opt.value === targetLang;
+		});
+		if (!hasOption) return false;
+
+		combo.value = targetLang;
+		combo.dispatchEvent(new Event('change', { bubbles: true }));
+		announce('Translating page to ' + targetLang);
+		return true;
+	}
+
+	function ensureGoogleTranslateLoaded(targetLang) {
+		pendingLang = targetLang;
+		if (applyComboValue(targetLang)) {
+			return;
+		}
+
+		if (!gtScriptAdded) {
+			gtScriptAdded = true;
+			window.edGoogleTranslateInit = function () {
+				if (window.google && window.google.translate) {
+					new window.google.translate.TranslateElement(
+						{
+							pageLanguage: ORIGINAL_LANG,
+							autoDisplay: false
+						},
+						'google_translate_element'
+					);
+					let tries = 0;
+					const timer = setInterval(function () {
+						tries++;
+						if (!pendingLang || applyComboValue(pendingLang) || tries > 35) {
+							clearInterval(timer);
+						}
+					}, 150);
+				}
+			};
+			const script = document.createElement('script');
+			script.src = 'https://translate.google.com/translate_a/element.js?cb=edGoogleTranslateInit';
+			script.async = true;
+			document.head.appendChild(script);
+		}
+	}
+
+	function resetToOriginalLanguage() {
+		pendingLang = null;
+		clearGoogTransCookies();
+		setActiveUI(ORIGINAL_LANG);
+		announce('Restoring original page language.');
+
+		// Remove any #googtrans hash that Google Translate may have added
+		if (window.location.hash && window.location.hash.includes('googtrans')) {
+			window.history.replaceState(null, '', window.location.pathname + window.location.search);
+		}
+
+		// Reload cleanly to restore pristine untouched original DOM (eliminates all Google Translate wrapper glitches)
+		window.location.reload();
+	}
+
+	function triggerTranslate(lang) {
+		if (!lang) return;
+		const activeTranslated = getActiveTranslatedLang();
+
+		// Returning to the page's original language (e.g. clicking EN on an English page)
+		if (lang === ORIGINAL_LANG) {
+			if (activeTranslated || document.documentElement.classList.contains('translated-ltr') || document.documentElement.classList.contains('translated-rtl') || document.querySelector('.goog-te-combo')) {
+				resetToOriginalLanguage();
+			} else {
+				setActiveUI(ORIGINAL_LANG);
+				announce('Page is already in its original language.');
+			}
+			return;
+		}
+
+		// Translating to a non-original language (e.g. clicking ES on an English page)
+		setGoogTransCookie(lang);
+		setActiveUI(lang);
+		ensureGoogleTranslateLoaded(lang);
+	}
+
+	// On page load: if user already has an active translation cookie from a previous page, sync UI & activate cleanly
+	const initialTranslated = getActiveTranslatedLang();
+	if (initialTranslated && initialTranslated !== ORIGINAL_LANG) {
+		setActiveUI(initialTranslated);
+		ensureGoogleTranslateLoaded(initialTranslated);
+	} else {
+		// Clean up any stale self-translation cookie like /en/en
+		if (initialTranslated === ORIGINAL_LANG) {
+			clearGoogTransCookies();
+		}
+		setActiveUI(ORIGINAL_LANG);
+	}
+
+	document.addEventListener('click', function (e) {
+		const btn = e.target.closest('[data-ed-translate]');
+		if (btn) {
+			triggerTranslate(btn.getAttribute('data-ed-translate'));
+		}
+	});
+
+	document.addEventListener('change', function (e) {
+		const sel = e.target.closest('[data-ed-translate-select]');
+		if (sel && sel.value) {
+			triggerTranslate(sel.value);
+		}
+	});
+
+	// 2. Accessible Expandable Search Icon in Primary Nav Bar
+	const searchWrap = document.querySelector('[data-ed-search-wrap]');
+	if (searchWrap) {
+		const toggleBtn = searchWrap.querySelector('[data-ed-search-toggle]');
+		const popover = searchWrap.querySelector('[data-ed-search-popover]');
+		const input = popover ? popover.querySelector('input[type="search"]') : null;
+
+		const closeSearch = function (returnFocus) {
+			if (!popover || popover.hidden) return;
+			popover.hidden = true;
+			if (toggleBtn) {
+				toggleBtn.setAttribute('aria-expanded', 'false');
+				if (returnFocus) toggleBtn.focus();
+			}
+		};
+
+		if (toggleBtn && popover) {
+			toggleBtn.addEventListener('click', function () {
+				const isOpen = !popover.hidden;
+				if (isOpen) {
+					closeSearch(false);
+				} else {
+					popover.hidden = false;
+					toggleBtn.setAttribute('aria-expanded', 'true');
+					if (input) input.focus();
+				}
+			});
+
+			document.addEventListener('click', function (e) {
+				if (!searchWrap.contains(e.target)) {
+					closeSearch(false);
+				}
+			});
+
+			searchWrap.addEventListener('keydown', function (e) {
+				if (e.key === 'Escape') {
+					closeSearch(true);
+				}
+			});
+		}
+	}
+
+	// 3. Keyboard Escape closes any open WordPress navigation dropdown cleanly
+	document.addEventListener('keydown', function (e) {
+		if (e.key === 'Escape') {
+			document.querySelectorAll('.wp-block-navigation-submenu__toggle[aria-expanded="true"]').forEach(function (toggle) {
+				toggle.setAttribute('aria-expanded', 'false');
+				toggle.focus();
+			});
+		}
+	});
+
+	// 4. Progressive "On This Page" Table of Contents for long narrative pages (>= 4 H2s)
+	const mainContent = document.querySelector('.ed-main:not(.ed-main--home) .wp-block-post-content');
+	if (mainContent && !mainContent.querySelector('.ed-hub-quickjump, .ed-sitemap')) {
+		const headings = Array.from(mainContent.querySelectorAll(':scope > h2.wp-block-heading, :scope > .wp-block-group > h2.wp-block-heading')).filter(function (h) {
+			return (h.textContent || '').trim().length > 1;
+		});
+		if (headings.length >= 4) {
+			const toc = document.createElement('nav');
+			toc.className = 'ed-toc';
+			toc.setAttribute('aria-label', 'On this page');
+
+			const title = document.createElement('p');
+			title.className = 'ed-toc__title';
+			title.textContent = 'On this page';
+			toc.appendChild(title);
+
+			const ul = document.createElement('ul');
+			ul.className = 'ed-toc__list';
+
+			headings.forEach(function (h, i) {
+				if (!h.id) {
+					const slug = (h.textContent || '')
+						.toLowerCase()
+						.replace(/[^a-z0-9]+/g, '-')
+						.replace(/^-|-$/g, '') || 'section';
+					h.id = 'sec-' + i + '-' + slug.slice(0, 36);
+				}
+				const li = document.createElement('li');
+				const a = document.createElement('a');
+				a.href = '#' + h.id;
+				a.textContent = (h.textContent || '').trim();
+				li.appendChild(a);
+				ul.appendChild(li);
+			});
+
+			toc.appendChild(ul);
+			mainContent.insertBefore(toc, mainContent.firstChild);
+		}
+	}
+
+	// 5. Accessible "Back to Top" button on long pages
+	if (document.documentElement.scrollHeight > 1900) {
+		const topBtn = document.createElement('button');
+		topBtn.type = 'button';
+		topBtn.className = 'ed-back-to-top';
+		topBtn.hidden = true;
+		topBtn.setAttribute('aria-label', 'Back to top of page');
+		topBtn.textContent = '↑ Top';
+		document.body.appendChild(topBtn);
+
+		const updateBtn = function () {
+			topBtn.hidden = window.scrollY < 700;
+		};
+		window.addEventListener('scroll', updateBtn, { passive: true });
+		updateBtn();
+
+		topBtn.addEventListener('click', function () {
+			const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
+			const mainEl = document.getElementById('main-content');
+			if (mainEl) {
+				mainEl.setAttribute('tabindex', '-1');
+				mainEl.focus({ preventScroll: true });
+			}
+		});
+	}
+})();

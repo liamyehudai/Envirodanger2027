@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Page Not Found – Stories of Environmental and Climate Justice</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:#f8fafc;color:#111827;line-height:1.6}
+header{background:#ffffff;border-bottom:4px solid #111827;padding:1.5rem 1.25rem;text-align:center}
+header p{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.35rem,3vw,2rem);font-weight:700}
+header span{display:block;font-size:.92rem;color:#475569;margin-top:.25rem}
+main{max-width:740px;margin:3rem auto;padding:2.25rem 2rem;background:#ffffff;border:1px solid #cbd5e1;border-top:5px solid #990000;border-radius:8px;box-shadow:0 6px 20px rgba(15,23,42,.06)}
+h1{font-family:Georgia,"Times New Roman",serif;margin:0 0 .75rem;font-size:2rem;color:#0f2b46}
+p{margin:0 0 1.25rem;color:#334155}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+a.btn{display:inline-block;padding:.72rem 1.25rem;border-radius:6px;font-weight:700;text-decoration:none;border:2px solid #0f2b46}
+a.btn--primary{background:#990000;border-color:#990000;color:#ffffff}
+a.btn--primary:hover,a.btn--primary:focus-visible{background:#7a0000}
+a.btn--secondary{background:#ffffff;color:#0f2b46}
+a.btn--secondary:hover,a.btn--secondary:focus-visible{background:#f1f5f9}
+a:focus-visible{outline:3px solid #0b63a8;outline-offset:2px}
+footer{text-align:center;padding:2rem 1rem;color:#475569;font-size:.88rem}
+</style>
+</head>
+<body>
+<header>
+	<p>Stories of Environmental and Climate Justice</p>
+	<span>Historias de justicia ambiental y climática · Stony Brook University</span>
+</header>
+<main id="main-content">
+	<h1>Page Not Found (404)</h1>
+	<p>The page you requested could not be found. It may have moved, or the link may contain a typo.</p>
+	<p>Use one of the links below to return to the homepage, search the archive, or browse every page in the site map.</p>
+	<div class="actions">
+		<a id="ed-404-home" class="btn btn--primary" href="/">Return to Homepage</a>
+		<a id="ed-404-search" class="btn btn--secondary" href="/search/">Search the Archive</a>
+		<a id="ed-404-sitemap" class="btn btn--secondary" href="/site-map/">Browse Site Map</a>
+	</div>
+</main>
+<footer>Stories of Environmental and Climate Justice · Static Public Archive</footer>
+<script>
+(function(){
+	// Auto-detect GitHub Pages project subpath (https://<user>.github.io/<repo>/...)
+	var base = '/';
+	if (window.location.hostname.endsWith('.github.io')) {
+		var segs = window.location.pathname.split('/').filter(Boolean);
+		if (segs.length > 0) base = '/' + segs[0] + '/';
+	}
+	document.getElementById('ed-404-home').href = base;
+	document.getElementById('ed-404-search').href = base + 'search/';
+	document.getElementById('ed-404-sitemap').href = base + 'site-map/';
+})();
+</script>
+</body>
+</html>
