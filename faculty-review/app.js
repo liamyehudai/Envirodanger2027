@@ -11,7 +11,7 @@
 (function () {
 	'use strict';
 
-	const STORAGE_KEY = 'envirodangers_faculty_review_v1';
+	const STORAGE_KEY = 'envirodangers_faculty_review_v2';
 
 	const PRIORITY_META = {
 		p1: { rank: 1, badge: 'P1 · CRITICAL', heading: 'Priority 1 — Critical (Broken Embeds, Live Placeholders, Wrong Maps & Urgent Fixes)' },
@@ -62,17 +62,17 @@
 			category: 'Placeholders & Blank Sections',
 			owner: 'Faculty / Author',
 			report: 'Unfinished Components Audit',
-			title: 'Interviewing as Research Method: 4 "xxx" / Cut-Off Sections & Unlinked List',
-			summary: 'Bottom half of /teaching-tools/ contains literal "xxx" / "XXX" markers, a cut-off bracketed heading, and unlinked oral-history labels.',
+			title: 'Interviewing as Research Method: 4 "xxx" / Cut-Off Sections Need Prose',
+			summary: 'Bottom half of /teaching-tools/ still contains literal "xxx" / "XXX" draft markers and a cut-off bracketed heading. (The dead /oral-histories/ link has already been fixed.)',
 			pages: ['/teaching-tools/'],
 			details: [
 				'"How does oral history compare to social scientific interviewing" → xxx',
 				'"What can oral histories tell us about environmental and climate justice?" → XXX',
 				'"What can [types of social scientific interviews] tell us about environmental and climate" → cut off mid-sentence with bracketed placeholder and no text.',
 				'"How to do your own oral histories." → XXX',
-				'"Oral histories featured on this website" lists "Oral Histories (complete list)" and "Port Arthur, Texas" as plain unlinked text.'
+				'Already fixed automatically: dead /oral-histories/ link updated to /by-method/.'
 			],
-			recommendedAction: 'Supply copy for the 4 unfinished headings and confirm which oral history pages should be linked under "Oral histories featured on this website".'
+			recommendedAction: 'Supply copy for the 4 unfinished headings and confirm whether any additional oral history pages should be listed beneath "Oral histories featured on this website".'
 		},
 		{
 			id: 'p1-storymaps-blank',
@@ -97,56 +97,36 @@
 			category: 'Long Island Study',
 			owner: 'Faculty + Web',
 			report: 'Links & Unfinished Audits',
-			title: 'Long Island Town Pages: Wrong ArcGIS Maps & Cross-Town Copy-Paste Errors',
-			summary: 'Multiple HIS 396.03 comparison pages display another town’s ArcGIS map or link inline callouts to Sewanhaka’s maps.',
+			title: 'Long Island Town Pages: 3 Remaining Wrong ArcGIS Map Embeds Need Correct IDs',
+			summary: 'Three embedded ArcGIS maps still show another town’s map and need the intended Stony Brook ArcGIS Online URLs. (9 cross-town "here" links, Dix Hills heading, Sewanhaka DAC link, and all 6 missing 1970 Zoning Key images are already fixed!)',
 			pages: [
 				'/port-jefferson-port-jefferson-station/',
 				'/dix-hills-wyandanch/',
-				'/hempstead-garden-city/',
-				'/sewanhaka-central-high-school-district/',
-				'/bellport-north-bellport/',
-				'/huntington-huntington-station/'
+				'/hempstead-garden-city/'
 			],
 			details: [
-				'All 5 non-Sewanhaka town pages link their inline "here" full-screen Map #1 and Map #2 callouts to Sewanhaka’s ArcGIS URLs (arcg.is/1PSWGG2 & appid=4142c65e...).',
-				'Port Jefferson Map #2 (arcg.is/1myraL3) embeds "Garden City - Hempstead Comparison Map 2" instead of Port Jefferson.',
-				'Dix Hills / Wyandanch embeds "Disadvantaged Communities Sewanhaka Climate Justice Map 1_v4_2", and its bottom Zoning heading mistakenly reads "Huntington/Huntington Station and Surrounding Area".',
-				'Hempstead / Garden City top overview embeds Map #2 instead of the LI Towns locator map, and headings omit the town name.',
-				'Sewanhaka omits the Disadvantaged Communities search link paragraph (present on the other 5 pages) and misspells "Sewanaka".'
+				'Port Jefferson Map #2 (arcg.is/1myraL3) still embeds "Garden City - Hempstead Comparison Map 2" (and its inline "here" link points to Sewanhaka Map #2) — needs the intended Port Jefferson Map #2 ArcGIS URL.',
+				'Dix Hills / Wyandanch Disadvantaged Communities embed (appid=986ec50d...) loads "Disadvantaged Communities Sewanhaka Climate Justice Map 1_v4_2" — needs the intended Dix Hills/Wyandanch DAC map URL.',
+				'Hempstead / Garden City top overview embeds Map #2 instead of the Long Island Towns locator webmap used on the other 5 pages.',
+				'Already fixed automatically: all 9 other cross-town Sewanhaka "here" links synced to each town’s own maps, Dix Hills bottom zoning heading fixed, Hempstead Map #1/#2 headings updated, Sewanhaka DAC link & spelling fixed, and the 1970 Zoning Key legend image restored across all 6 town pages.'
 			],
-			recommendedAction: 'Provide the correct Stony Brook ArcGIS Online map URLs/IDs for Port Jefferson Map #2 and Dix Hills/Wyandanch Disadvantaged Communities so we can swap all cross-town embeds and links cleanly.'
-		},
-		{
-			id: 'p1-pm25-unit-error',
-			priority: 'p1',
-			category: 'Editorial & Fact-Checks',
-			owner: 'Faculty Decision',
-			report: 'Unfinished Components Audit',
-			title: 'Cancelled EJ Grants Page: Scientific Unit Error ("2.5 mm" Instead of "2.5 µm")',
-			summary: 'Page describes PM2.5 particulate pollution as "2.5 mm" (millimeters — 1,000× too large) alongside spelling typos.',
-			pages: ['/cancelled-environmental-justice-grants-epa-region-2/'],
-			details: [
-				'Currently reads: "Small Particulate (2.5 mm) Pollutants" → should be "Fine Particulate (PM2.5 / 2.5 µm) Pollutants".',
-				'Additional typos on the same page: "Environmenetal", "Superfund Proxity", "born by" → "borne by".'
-			],
-			recommendedAction: 'Approve correcting "2.5 mm" → "2.5 µm" and fixing the three spelling typos immediately.'
+			recommendedAction: 'Provide the correct Stony Brook ArcGIS Online map URLs/IDs for Port Jefferson Map #2, Dix Hills/Wyandanch Disadvantaged Communities, and Hempstead’s top locator map.'
 		},
 		{
 			id: 'p1-first-street-blocked',
 			priority: 'p1',
 			category: 'Broken Maps & Links',
-			owner: 'Faculty Decision',
+			owner: 'Faculty / Author',
 			report: 'Links & Unfinished Audits',
-			title: 'First Street Climate Risks: Blocked Iframe (CSP), Missing Towns & Typos',
-			summary: 'The bottom First Street Bellport iframe is blocked by CSP frame-ancestors, Dix Hills & Wyandanch are missing from the list, and North Bellport has no hyperlink.',
+			title: 'First Street Climate Risks: Missing Dix Hills, Wyandanch & North Bellport Link',
+			summary: 'Dix Hills and Wyandanch are omitted from the town list, and North Bellport has no link. (The CSP-blocked Bellport iframe has already been replaced with a clean launch card and all 3 typos are fixed.)',
 			pages: ['/first-street-reports-on-climate-risks-for-long-island-communities/'],
 			details: [
-				'https://firststreet.org/city/bellport-ny/3605771_fsid/flood works in a new tab (HTTP 200) but blocks all iframe embeds with CSP frame-ancestors: none (grey error box).',
-				'Dix Hills and Wyandanch are omitted completely from the town list.',
-				'North Bellport is listed as plain text with no First Street link.',
-				'Minor prose typos: "commerical", "to those pay for it", and duplicated "(from (from tides...".'
+				'Dix Hills and Wyandanch are omitted completely from the Long Island community list.',
+				'North Bellport is listed as plain text with no First Street flood-risk hyperlink.',
+				'Already fixed automatically: CSP-blocked Bellport iframe converted to an accessible direct-launch card, and typos ("commerical", "to those pay for it", "(from (from tides") corrected.'
 			],
-			recommendedAction: 'Approve removing the redundant blocked Bellport iframe (or converting to a launch card), supply First Street URLs for Dix Hills, Wyandanch, and North Bellport, and fix the 3 copy typos.'
+			recommendedAction: 'Supply First Street report URLs for Dix Hills, Wyandanch, and North Bellport to complete the town directory.'
 		},
 		{
 			id: 'p1-polluted-community-cutoff',
@@ -183,14 +163,14 @@
 			category: 'Placeholders & Blank Sections',
 			owner: 'Faculty / Author',
 			report: 'Unfinished Components Audit',
-			title: 'Climate Justice & Cumulative Impacts: Empty Headings & Misformatted <h2> Prose',
-			summary: 'Both foundational concept pages end with completely blank sections and accidentally wrap multi-paragraph definition blocks inside <h2> tags.',
+			title: 'Climate Justice & Cumulative Impacts: Empty "Brief History" & "Resources" Sections',
+			summary: 'Both foundational concept pages still end with completely blank section headings. (The legacy heading-wrapped paragraph markup is already fixed.)',
 			pages: ['/climate-justice/', '/cumultative-risks-and-impacts/'],
 			details: [
-				'Climate Justice (/climate-justice/): empty "Brief History of the Concept" and empty "Resources" sections; 1,994-char definitions block wrapped inside an <h2>.',
-				'Cumulative Impacts (/cumultative-risks-and-impacts/): empty "Resources" section, missing "Brief History of the Concept", and 1,725-char definitions block wrapped inside an <h2>.'
+				'Climate Justice (/climate-justice/): empty "Brief History of the Concept" and empty "Resources" sections.',
+				'Cumulative Impacts (/cumultative-risks-and-impacts/): empty "Resources" section and missing "Brief History of the Concept" section (present on Environmental Justice).'
 			],
-			recommendedAction: 'Supply brief histories & resource links for both concept pages (matching the completed Environmental Justice page) and approve converting the <h2> definition blocks to normal paragraphs.'
+			recommendedAction: 'Supply brief histories and curated resource links for both concept pages (matching the completed Environmental Justice page).'
 		},
 		{
 			id: 'p1-superfund-li-bare',
@@ -234,7 +214,7 @@
 			owner: 'Student / RA',
 			report: 'Unfinished Components Audit',
 			title: 'Long Island Communities Compared (HIS 396.03): Add Student StoryMaps & Histories',
-			summary: 'All 6 town comparison pages currently show only identical boilerplate map instructions and GIS embeds — none include student-authored town essays or final StoryMaps yet.',
+			summary: 'All 6 town comparison pages currently show only boilerplate map instructions and GIS embeds — none include student-authored town essays or final StoryMaps yet. (The 1970 Zoning Key legend image has been restored on all 6 pages.)',
 			pages: [
 				'/long-island-communities-compared/',
 				'/bellport-north-bellport/',
@@ -247,24 +227,9 @@
 			details: [
 				'The overview page explains student teams researched 6 Long Island community pairs and produced final StoryMaps.',
 				'Each of the 6 town pages currently repeats the same ~770-word GIS assignment instructions without the completed student narrative or StoryMap embed.',
-				'Technical note (handled by web team): restoring the missing "Key-to-Zoning-in-1970-IMG_2719-scaled.jpeg" legend image across all 6 pages can be automated once approved.'
+				'Already fixed automatically: restored the missing "Key-to-Zoning-in-1970-IMG_2719-scaled.jpeg" legend image across all 6 pages and added Wyandanch CDP to /all-population-charts/ (now 17 charts).'
 			],
 			recommendedAction: 'Collect finalized student StoryMap embed URLs and brief town summaries for each of the 6 community pairs (and confirm whether to keep or trim the boilerplate assignment instructions).'
-		},
-		{
-			id: 'p2-wyandanch-chart-parity',
-			priority: 'p2',
-			category: 'Long Island Study',
-			owner: 'Faculty + Web',
-			report: 'Unfinished Components Audit',
-			title: 'All Population Charts Page: Missing Wyandanch CDP & Garden City South Parity',
-			summary: 'The master /all-population-charts/ directory omits Wyandanch CDP (present on /dix-hills-wyandanch/), while Garden City South CDP appears on the master page but not /hempstead-garden-city/.',
-			pages: ['/all-population-charts/', '/dix-hills-wyandanch/', '/hempstead-garden-city/'],
-			details: [
-				'/all-population-charts/ lists 16 communities alphabetically, skipping Wyandanch CDP.',
-				'Garden City South CDP is included in /all-population-charts/ (16 charts) but not embedded on /hempstead-garden-city/.'
-			],
-			recommendedAction: 'Confirm whether Wyandanch CDP should be added to /all-population-charts/ (making 17 charts) and whether Garden City South belongs on /hempstead-garden-city/.'
 		},
 		{
 			id: 'p2-pa-city-council-date',
@@ -288,7 +253,7 @@
 			owner: 'Faculty / Author',
 			report: 'Unfinished Components Audit',
 			title: 'Assignments Hub & Port Arthur Module: Empty Oral History Section, Stale Due Date & Missing Part 2',
-			summary: '/assignments/ has an empty "Oral History: Analyzing and Doing" heading, and the Port Arthur assignment carries a past-semester due date with no Part 2.',
+			summary: '/assignments/ has an empty "Oral History: Analyzing and Doing" heading, and the Port Arthur assignment still shows a past-semester due date with no Part 2. (Spelling typos already fixed.)',
 			pages: [
 				'/assignments/',
 				'/environmental-and-climate-inequality-in-a-petrochemical-city-port-arthur-texas/',
@@ -297,9 +262,9 @@
 			details: [
 				'/assignments/: "Oral History: Analyzing and Doing" heading has zero links or prompts underneath.',
 				'Port Arthur module introduces "This series of assignments..." and labels "Part 1 (due March 25th)" — still shows a semester-specific due date and has no Part 2.',
-				'Typos to fix: "Sacrific Zones" → "Sacrifice Zones" and "neigborhoods" → "neighborhoods".'
+				'Already fixed automatically: "Sacrific Zones" → "Sacrifice Zones" and "neigborhoods" → "neighborhoods".'
 			],
-			recommendedAction: 'Add Oral History assignment links (or remove the blank heading), remove the stale March 25th due date, confirm whether Part 2 is planned, and approve the spelling fixes.'
+			recommendedAction: 'Add Oral History assignment links (or remove the blank heading), remove the stale March 25th due date, and confirm whether Part 2 is planned.'
 		},
 		{
 			id: 'p2-li-waste-and-landfills',
@@ -479,26 +444,6 @@
 			recommendedAction: 'Decide which cross-city categories are permanently out of scope (so menus stay clean) versus active priorities for future student/RA clip curation.'
 		},
 		{
-			id: 'p3-mangled-quotes-pa',
-			priority: 'p3',
-			category: 'Oral Histories & Seminars',
-			owner: 'Student / RA',
-			report: 'Unfinished Components Audit',
-			title: '15 Witness Seminar Clips With Mangled Triple/Quadruple Quotation Marks',
-			summary: 'Five Port Arthur role/theme pages contain 15 transcript excerpts with stray repeated quotation marks (“””).',
-			pages: [
-				'/port-arthur-government-officials/',
-				'/port-arthur-workers-and-unions-in-local-industry/',
-				'/port-arthur-professionals-in-environmental-health-and-related-fields-local/',
-				'/port-arthur-activists-local/',
-				'/port-arthur-coming-to-know-2/'
-			],
-			details: [
-				'Affected counts: Government Officials (×5), Workers & Unions (×5), Env. & Health Professionals (×3), Activists Local (×1), Coming to Know (×1).'
-			],
-			recommendedAction: 'Approve an automated cleanup pass (or RA edit) to normalize quotation marks across these 15 clips.'
-		},
-		{
 			id: 'p3-empty-planned-and-junk',
 			priority: 'p3',
 			category: 'Media & Archive',
@@ -533,72 +478,23 @@
 		// PRIORITY 4 — POLISH (EMERALD)
 		// ═══════════════════════════════════════════════════════════════════════
 		{
-			id: 'p4-display-title-typos',
-			priority: 'p4',
-			category: 'Editorial & Fact-Checks',
-			owner: 'Faculty Decision',
-			report: 'Faculty Content Revision Notes',
-			title: 'Approve Fixing 5 Legacy Display Title & Menu Typos',
-			summary: 'Five visible page titles / labels contain spelling typos that can be corrected without changing URL slugs or breaking bookmarks.',
-			pages: [
-				'/beamont-port-arthur-texas-and-the-petrochemical-industry/',
-				'/navajo-country/',
-				'/testigos-por-thema-2/',
-				'/avalos-seminario-testigo-i-espanol/',
-				'/sewanhaka-central-high-school-district/'
-			],
-			details: [
-				'"Beamont-Port Arthur, Texas..." → "Beaumont–Port Arthur, Texas..."',
-				'"Uranimum Mining in Navajo Country..." → "Uranium Mining in Navajo Country..."',
-				'"Testigos por Thema" → "Testigos por Tema"',
-				'"Avalos Semanario Testigo I / II" → "Avalos Seminario Testigo I / II"',
-				'"Sewanaka School District" → "Sewanhaka School District"'
-			],
-			recommendedAction: 'Give one-line sign-off to correct all 5 display titles (keeping existing URL slugs intact to preserve external citations).'
-		},
-		{
-			id: 'p4-heading-wrapped-prose',
-			priority: 'p4',
-			category: 'Editorial & Fact-Checks',
-			owner: 'Faculty + Web',
-			report: 'Unfinished Components Audit',
-			title: 'Fix Heading-Wrapped Essays & Garbled PDF Paste Across 3 Scholarly Pages',
-			summary: 'Long multi-paragraph essays were accidentally styled inside <h2>/<h4> tags, and Environmental Justice contains a garbled OCR bibliography paste.',
-			pages: [
-				'/our-publication-on-environmental-narratives/',
-				'/coal-mining-camberwell/',
-				'/enviormental-justice/'
-			],
-			details: [
-				'/our-publication-on-environmental-narratives/: 5,961-character essay wrapped in a single <h2>; 4 El Paso/Chihuahua seminar headings at bottom are unlinked plain text.',
-				'/coal-mining-camberwell/: 953-character paragraph wrapped in an <h4>; raw unformatted URLs pasted inline in body prose.',
-				'/enviormental-justice/: Garbled PDF paste reading "An Annotated Bibliogr Bibliography and Gener Aphy and General Overview, Focusing on U.S. Liter Ocusing on U.S. Literature, 1996-2002" + raw Google Scholar redirect URL.'
-			],
-			recommendedAction: 'Approve reformatting heading-wrapped paragraphs to clean body text, linking the 4 seminar dates, and cleaning the garbled bibliography citation.'
-		},
-		{
-			id: 'p4-copyedit-sweep',
+			id: 'p4-open-date-and-gc-south',
 			priority: 'p4',
 			category: 'Editorial & Fact-Checks',
 			owner: 'Faculty Decision',
 			report: 'Unfinished & Faculty Notes',
-			title: 'Copy-Edit Sweep: Duplicated Words, Typos & Open Date Range Across 5 Pages',
-			summary: 'Quick editorial cleanup of minor typos and doubled words spotted during the full-site audit.',
+			title: 'Minor Content Confirmations: Open-Ended "2014-." Date Range & Garden City South Chart',
+			summary: 'All objective spelling typos, display-title typos, heading-wrapped essays, mangled quotes, and garbled OCR citations have been auto-fixed; two minor editorial checks remain.',
 			pages: [
-				'/about/',
 				'/primary-sources-ej-search/',
-				'/mapping-sandys-inequalities/town-case-histories/',
-				'/long-island-communities-compared/',
-				'/by-method/'
+				'/hempstead-garden-city/',
+				'/all-population-charts/'
 			],
 			details: [
-				'/about/: "The witness seminars seminars were supported..." and "Environmental Protect Agency’s".',
-				'/primary-sources-ej-search/: Open-ended range "National Environmental Justice Advisory Council Reports and Recommendations, 2014-." (confirm closing year, e.g., 2014–2024).',
-				'/mapping-sandys-inequalities/town-case-histories/: Doubled words "after after" and "and and".',
-				'/long-island-communities-compared/: "pusheds for racial justice", "Sewanhaka Central Hight School District", "Stories of Environmental and Climate and Justice".',
-				'/by-method/: "on this websites".'
+				'/primary-sources-ej-search/: Open-ended range reads "National Environmental Justice Advisory Council Reports and Recommendations, 2014-." — confirm closing year (e.g., 2014–2024).',
+				'/hempstead-garden-city/: Garden City South CDP appears on /all-population-charts/ (now 17 charts including Wyandanch CDP) — confirm whether Garden City South should also be embedded on /hempstead-garden-city/.'
 			],
-			recommendedAction: 'Approve batch copy-editing of all 5 pages and confirm the closing year for the NEJAC date range.'
+			recommendedAction: 'Confirm the closing year for the NEJAC date range and whether Garden City South CDP belongs on the Hempstead/Garden City page.'
 		},
 		{
 			id: 'p4-21-uncertain-media',
