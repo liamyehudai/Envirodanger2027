@@ -2071,6 +2071,14 @@ a.ed-series-pill:hover {
 	}
 }
 
+/* WCAG 2.1 SC 1.4.10 Reflow: prevent long URLs/DOIs from causing horizontal overflow at 320px */
+.wp-block-post-content p,
+.wp-block-post-content li,
+.wp-block-post-content a,
+.wp-block-post-content blockquote {
+	overflow-wrap: anywhere;
+}
+
 /* Reduced motion support (WCAG 2.3.3) */
 @media (prefers-reduced-motion: reduce) {
 	*,
