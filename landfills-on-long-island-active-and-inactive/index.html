@@ -54,6 +54,10 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-background,h3:where(.wp-block-heading).has-background,h4:where(.wp-block-heading).has-background,h5:where(.wp-block-heading).has-background,h6:where(.wp-block-heading).has-background{padding:var(--wp--style--block-background-padding,1.25em 2.375em)}h1.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h1.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h2.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h2.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h3.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h3.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h4.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h4.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h5.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h5.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]),h6.has-text-align-left[style*=writing-mode]:where([style*=vertical-lr]),h6.has-text-align-right[style*=writing-mode]:where([style*=vertical-rl]){rotate:180deg}
 /*# sourceURL=../wp-includes/blocks/heading/style.min.css */
 </style>
+<style id="wp-block-preformatted-inline-css">
+.wp-block-preformatted{box-sizing:border-box;white-space:pre-wrap}:where(.wp-block-preformatted.has-background){padding:var(--wp--style--block-background-padding,1.25em 2.375em)}
+/*# sourceURL=../wp-includes/blocks/preformatted/style.min.css */
+</style>
 <style id="wp-block-post-content-inline-css">
 .wp-block-post-content{display:flow-root}
 /*# sourceURL=../wp-includes/blocks/post-content/style.min.css */
@@ -334,47 +338,15 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 
 
 
-<p class="wp-block-paragraph">Data on</p>
+<p class="wp-block-paragraph">Data on <a href="https://data.gis.ny.gov/datasets/nysdec::active-landfills">active landfills</a> (updated 2025) and <a href="https://data.gis.ny.gov/maps/nysdec::inactive-solid-waste-landfills/explore">inactive landfills</a> compiled by the New York State Department of Environmental Conservation.  Obtained from the New York State GIS Clearing House, accessed April 30, 2026.</p>
 
 
 
-<p class="wp-block-paragraph">active landfills</p>
+<p class="wp-block-paragraph">For background information, see <a href="https://dec.ny.gov/environmental-protection/waste-management/solid-waste-management-facilities/landfill-types">Types Of Solid Waste Landfills In New York State</a>. For layer information or to download layer, see <a href="https://data.gis.ny.gov/datasets/nysdec::active-landfills/about">Active Landfills</a></p>
 
 
 
-<p class="wp-block-paragraph">(updated 2025) and</p>
-
-
-
-<p class="wp-block-paragraph">inactive landfills</p>
-
-
-
-<p class="wp-block-paragraph">compiled by the New York State Department of Environmental Conservation.  Obtained from the New York State GIS Clearing House, accessed April 30, 2026.</p>
-
-
-
-<p class="wp-block-paragraph">For background information, see</p>
-
-
-
-<p class="wp-block-paragraph">Types Of Solid Waste Landfills In New York State</p>
-
-
-
-<p class="wp-block-paragraph">For layer information or to download layer, see</p>
-
-
-
-<p class="wp-block-paragraph">Active Landfills</p>
-
-
-
-<p class="wp-block-paragraph">Download the metadata to learn more information about how the data was created and details about the attributes.</p>
-
-
-
-<p class="wp-block-paragraph">Metadata Link</p>
+<p class="wp-block-paragraph">Download the metadata to learn more information about how the data was created and details about the attributes. <a href="https://nysdec.maps.arcgis.com/sharing/rest/content/items/6f037983fc6846b6ae8d2f77b148084b/info/metadata/metadata.xml?format=default&amp;output=html">Metadata Link</a></p>
 
 
 
@@ -382,12 +354,12 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 
 
 
-<p class="wp-block-paragraph">NYSDEC Division of Materials Management
+<pre class="wp-block-preformatted">NYSDEC Division of Materials Management
 Bureau of Solid Waste Management
 625 Broadway
 Albany, NY 12233-7260
 518-402-8678
-swmfprogram@dec.ny.gov</p>
+swmfprogram@dec.ny.gov</pre>
 </div>
 
 				<div class="ed-flow-footer-wrap">

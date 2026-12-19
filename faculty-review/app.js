@@ -26,18 +26,19 @@
 		// ═══════════════════════════════════════════════════════════════════════
 		{
 			id: 'p1-pfas-carto-and-201',
-			priority: 'p1',
+			priority: 'p2',
 			category: 'Broken Maps & Links',
-			owner: 'Faculty + Web',
+			owner: 'Faculty / Author',
 			report: 'Links & Unfinished Audits',
-			title: 'PFAS Map Page: Dead CARTO Embed (404) & Unfinished "201?" EPA Text',
-			summary: 'Embedded csellers.carto.com map returns permanent HTTP 404, and body text reads "set in 201?, is 70." with a missing year digit, missing unit (ppt), and pre-2024 EPA standard.',
+			title: 'PFAS Map Page: Optional Restoration of Original 8-Well Dataset & 2024 EPA MCL Note',
+			summary: 'Dead csellers.carto.com 404 iframe has been replaced with an archival notice + Stony Brook’s live Brookhaven PFOA/PFOS plume ArcGIS maps, and "set in 201?, is 70." is fixed to "set in 2016, is 70 parts per trillion (ppt)."',
 			pages: ['/where-has-pfas-contamination-been-found/'],
 			details: [
-				'Embedded URL https://csellers.carto.com/builder/6c42344f-87cc-419b-8d76-6f2348199636/embed redirects to carto.com/noneuser.html (retired Carto account).',
-				'Text literally displays: "The EPA recommended standard for PFAS in drinking water, set in 201?, is 70." (missing "2016" and "parts per trillion / ppt"; EPA also issued enforceable 2024 MCLs of 4 ppt for PFOA/PFOS).'
+				'Already fixed automatically: removed the dead 404 CARTO iframe (carto.com/noneuser.html), added an archival map notice linking Stony Brook’s live Brookhaven PFOA (webmap=656abcf8...) and PFOS (webmap=1b3edb10...) plume maps, embedded the live Brookhaven PFOA plume map, and completed "set in 201?, is 70." → "set in 2016, is 70 parts per trillion (ppt)."',
+				'Optional faculty follow-up: if the original 2018 8-well Suffolk County CSV/GeoJSON dataset is located in project files, we can rebuild the original 8-well point markers in the ADA-compliant Leaflet block.',
+				'Optional editorial update: EPA issued enforceable drinking-water MCLs of 4 ppt for PFOA and PFOS in April 2024 — confirm whether to add an update note below the 2016 paragraph.'
 			],
-			recommendedAction: 'Approve rebuilding the 8-well Suffolk County PFAS map using the site’s ADA-compliant Leaflet Interactive Map block (or provide a new Stony Brook ArcGIS Online map URL), and supply updated PFAS standard prose.'
+			recommendedAction: 'If you have the original 2018 8-well CSV/table, send it so we can restore the exact 8-well Leaflet markers alongside the Brookhaven plume maps, and confirm whether to mention the 2024 EPA 4 ppt standard.'
 		},
 		{
 			id: 'p1-mapping-xxx',
@@ -94,39 +95,41 @@
 		{
 			id: 'p1-long-island-wrong-maps',
 			priority: 'p1',
+			defaultStatus: 'done',
 			category: 'Long Island Study',
 			owner: 'Faculty + Web',
 			report: 'Links & Unfinished Audits',
-			title: 'Long Island Town Pages: 3 Remaining Wrong ArcGIS Map Embeds Need Correct IDs',
-			summary: 'Three embedded ArcGIS maps still show another town’s map and need the intended Stony Brook ArcGIS Online URLs. (9 cross-town "here" links, Dix Hills heading, Sewanhaka DAC link, and all 6 missing 1970 Zoning Key images are already fixed!)',
+			title: 'Long Island Town Pages: All 3 Wrong ArcGIS Map Embeds & 10 Cross-Town Links Fixed (Resolved)',
+			summary: 'All three mismatched ArcGIS map embeds (Port Jefferson Map #2, Dix Hills/Wyandanch DAC, Hempstead overview locator) and every Sewanhaka cross-town link have been repaired using verified public Stony Brook ArcGIS Online maps.',
 			pages: [
 				'/port-jefferson-port-jefferson-station/',
 				'/dix-hills-wyandanch/',
 				'/hempstead-garden-city/'
 			],
 			details: [
-				'Port Jefferson Map #2 (arcg.is/1myraL3) still embeds "Garden City - Hempstead Comparison Map 2" (and its inline "here" link points to Sewanhaka Map #2) — needs the intended Port Jefferson Map #2 ArcGIS URL.',
-				'Dix Hills / Wyandanch Disadvantaged Communities embed (appid=986ec50d...) loads "Disadvantaged Communities Sewanhaka Climate Justice Map 1_v4_2" — needs the intended Dix Hills/Wyandanch DAC map URL.',
-				'Hempstead / Garden City top overview embeds Map #2 instead of the Long Island Towns locator webmap used on the other 5 pages.',
-				'Already fixed automatically: all 9 other cross-town Sewanhaka "here" links synced to each town’s own maps, Dix Hills bottom zoning heading fixed, Hempstead Map #1/#2 headings updated, Sewanhaka DAC link & spelling fixed, and the 1970 Zoning Key legend image restored across all 6 town pages.'
+				'Port Jefferson Map #2 (formerly arcg.is/1myraL3 showing Garden City/Hempstead) and its inline full-screen link now load Prof. Sellers’s verified public "Greater Port Jefferson Comparison Map 2" (appid=0b1f8e2afffa4bbfbc7e2bf7fd96b1f7).',
+				'Dix Hills / Wyandanch Disadvantaged Communities embed (formerly Sewanhaka exhibit appid=986ec50d...) now loads "Long Island Disadvantaged Communities Ratings 2023" (webmap=2f4e3236174c4b0893ab39bc1165d6f0) centered on Dix Hills & Wyandanch, matching the other 4 town pages.',
+				'Hempstead / Garden City top locator map (formerly Map #2 appid=0dae237a...) now loads "LI Towns Selected for History 396 Study" (webmap=7edf24d83d264953a49d15b939c2829b) centered on Hempstead & Garden City, matching the other 5 town pages.',
+				'Also already fixed: all 9 other cross-town Sewanhaka "here" links synced to each town’s own maps, Dix Hills bottom zoning heading fixed, Hempstead Map #1/#2 headings updated, Sewanhaka DAC link & spelling fixed, and the 1970 Zoning Key legend image restored across all 6 town pages.'
 			],
-			recommendedAction: 'Provide the correct Stony Brook ArcGIS Online map URLs/IDs for Port Jefferson Map #2, Dix Hills/Wyandanch Disadvantaged Communities, and Hempstead’s top locator map.'
+			recommendedAction: 'Resolved — all 6 Long Island comparison pages now embed their own verified public Stony Brook ArcGIS Online maps.'
 		},
 		{
 			id: 'p1-first-street-blocked',
 			priority: 'p1',
+			defaultStatus: 'done',
 			category: 'Broken Maps & Links',
 			owner: 'Faculty / Author',
 			report: 'Links & Unfinished Audits',
-			title: 'First Street Climate Risks: Missing Dix Hills, Wyandanch & North Bellport Link',
-			summary: 'Dix Hills and Wyandanch are omitted from the town list, and North Bellport has no link. (The CSP-blocked Bellport iframe has already been replaced with a clean launch card and all 3 typos are fixed.)',
+			title: 'First Street Climate Risks: North Bellport, Dix Hills & Wyandanch Links Added (Resolved)',
+			summary: 'Added live-verified First Street flood-risk report links for North Bellport, Dix Hills, and Wyandanch, completing all 6 Long Island study town pairs alongside the accessible Bellport launch card and typo fixes.',
 			pages: ['/first-street-reports-on-climate-risks-for-long-island-communities/'],
 			details: [
-				'Dix Hills and Wyandanch are omitted completely from the Long Island community list.',
-				'North Bellport is listed as plain text with no First Street flood-risk hyperlink.',
+				'Linked North Bellport → https://firststreet.org/city/north-bellport-ny/3651528_fsid/flood (verified HTTP 200).',
+				'Added "Dix Hills and Wyandanch" heading linking https://firststreet.org/city/dix-hills-ny/3620687_fsid/flood and https://firststreet.org/city/wyandanch-ny/3683294_fsid/flood (both verified HTTP 200).',
 				'Already fixed automatically: CSP-blocked Bellport iframe converted to an accessible direct-launch card, and typos ("commerical", "to those pay for it", "(from (from tides") corrected.'
 			],
-			recommendedAction: 'Supply First Street report URLs for Dix Hills, Wyandanch, and North Bellport to complete the town directory.'
+			recommendedAction: 'Resolved — every Long Island comparison community now has a live First Street climate risk link.'
 		},
 		{
 			id: 'p1-polluted-community-cutoff',
@@ -272,14 +275,14 @@
 			category: 'Long Island Study',
 			owner: 'Faculty / Author',
 			report: 'Unfinished Components Audit',
-			title: 'Long Island Waste Facilities & Landfills: Missing Framing Text & 4 Unlinked Callouts',
-			summary: '/long-island-waste-disposal-facilities/ has only 4 words of text, and /landfills-on-long-island-active-and-inactive/ has 4 unlinked metadata references.',
+			title: 'Long Island Waste Disposal Facilities: Missing Framing Text (Landfills Links Restored)',
+			summary: '/long-island-waste-disposal-facilities/ still has only 4 words of text above its ArcGIS map. (All 5 original NYSDEC & NYS GIS links on /landfills-on-long-island-active-and-inactive/ have been restored!)',
 			pages: ['/long-island-waste-disposal-facilities/', '/landfills-on-long-island-active-and-inactive/'],
 			details: [
 				'Waste Disposal Facilities contains only "Active Landfills and Incinerators" above the ArcGIS map — no data sources, legend explanation, or context.',
-				'Landfills on Long Island contains 4 plain unlinked text labels copied from ArcGIS metadata: "Types Of Solid Waste Landfills In New York State", "Active Landfills", "Metadata Link", and "active landfills / inactive landfills".'
+				'Already fixed automatically: restored all 5 original NYSDEC / NYS GIS Clearinghouse links ("active landfills", "inactive landfills", "Types Of Solid Waste Landfills In New York State", "Active Landfills", and "Metadata Link") plus formatted NYSDEC Credits block on /landfills-on-long-island-active-and-inactive/.'
 			],
-			recommendedAction: 'Add a short source/legend paragraph to Waste Disposal Facilities and supply the intended NYS DEC URLs for the 4 metadata callouts on the Landfills page.'
+			recommendedAction: 'Add a short source/legend paragraph to /long-island-waste-disposal-facilities/ matching the Landfills page.'
 		},
 		{
 			id: 'p2-oral-history-bios',
@@ -421,22 +424,24 @@
 		{
 			id: 'p3-11-missing-portraits',
 			priority: 'p3',
+			defaultStatus: 'done',
 			category: 'Media & Archive',
-			owner: 'Faculty / Author',
+			owner: 'Faculty + Web',
 			report: 'Faculty Notes & Unfinished Audit',
-			title: '11 Missing Legacy Speaker Portraits (404 Since 2015–2016)',
-			summary: 'Eleven accented-filename speaker portraits were missing on the old Stony Brook server, leaving portrait gaps across ~100 Ávalos clips and ~27 El Paso clips.',
+			title: 'Missing Legacy Speaker Portraits & Honorific Turn Splits: All 142 Restored (Resolved)',
+			summary: 'All 107 broken legacy NFD-accented speaker thumbnail references (97 clips) were restored using existing 2026 Media Library headshots, 5 unlabeled speaker clips received their portraits, all 40 multi-speaker/chapter-overview lines + 33 "Varias voces" lines now display Unknown.png, and the honorific line-break bug ("Dr.", "Dra.", "Ing.") is fixed.',
 			pages: [
 				'/avalos-seminario-testigo-i-espanol/',
-				'/avalos-seminario-testigo-ii-espanol/',
+				'/avalos-witness-seminar-ii/',
 				'/el-paso-wittness-seminar-i/',
-				'/minatitlan-general/'
+				'/seminario-completo/'
 			],
 			details: [
-				'Missing speaker headshots: Arturo Limón, Carlos Manuel Zaldívar Pérez (×2), Cecilia Valles Aragón, Daniel López, Ezequiel López, Fernando Castañón, Joe Piñon, Luis Oscar Rodríguez Andriani, Luz Helena Sanín, Renato Vázquez.',
-				'Broken image icons are already cleanly suppressed on the rebuilt site, so no ugly broken images appear.'
+				'100% of named speakers across all 49 witness seminars & oral histories now have real portrait headshots (restored Carlos Manuel Zaldívar Pérez, Luis Oscar Rodríguez Andriani, Luz Helena Sanín, Joe Piñon, Ezequiel López González, Arturo Limón, Daniel López, Cecilia Valles Aragón, and Luis Santacruz Aranda across 102 clips).',
+				'All unknown / unnamed / multi-speaker / section-overview lines (Interviewer, Participant, UNKNOWN, Unknown Speaker, Multiple Speakers, Male Interviewer, Varias voces, and 40 chapter-overview entries) now display the Unknown.png icon consistently.',
+				'Fixed honorific & speaker-turn regex in envirodangers-blocks/src/witness-seminar/render.php so "Dr. Chris Sellers:", "Dra. Edna Rico:", "Ing. Georgina Figueroa García:", "Catherine Wilson-Shupe:", "Council Member Willie “Bae” Lewis:", and 5-word Spanish names never split across lines.'
 			],
-			recommendedAction: 'Check faculty archive drives (or grab clean video frame stills from the YouTube recordings) if you would like to restore portraits for these 11 speakers.'
+			recommendedAction: 'Resolved — 0 transcript entries lack an avatar and 0 orphan honorific lines remain across all 1,882 timestamps.'
 		},
 		{
 			id: 'p3-avalos-duplicate-sparse',
@@ -496,17 +501,18 @@
 		{
 			id: 'p3-ezproxy-links',
 			priority: 'p3',
+			defaultStatus: 'done',
 			category: 'Broken Maps & Links',
 			owner: 'Faculty Decision',
 			report: 'Link & Iframe Audit',
-			title: '10 Stony Brook Library EZProxy ProQuest Links (Login Wall for Non-SBU Readers)',
-			summary: 'Ten bibliography and case-history citations route through Stony Brook’s campus Shibboleth proxy, blocking public readers.',
+			title: 'Stony Brook EZProxy ProQuest Links: 3 Upgraded to Open URLs & 7 Archive Links Labeled (Resolved)',
+			summary: 'Converted 3 verified ProQuest articles (Dowdy 2016, Spangler & Winslow 2013, Campbell 1981) + 1 JSTOR article to direct open publisher URLs, fixed 3 broken TLS ".com." typos, and clearly labeled the 7 remaining pre-2017 archive-only ProQuest links as requiring SBU Library login.',
 			pages: ['/mapping-sandys-inequalities/bibliography/', '/mapping-sandys-inequalities/town-case-histories/'],
 			details: [
-				'We already fixed the 3 broken TLS ".com." typos in the SBU proxy URLs and unwrapped the 1 public JSTOR link.',
-				'The 10 ProQuest Newsday/newspaper DocView links require Stony Brook NetID authentication.'
+				'Upgraded to direct live publisher URLs: Dowdy (March 30, 2016, Newsday), Spangler & Winslow (Oct 27, 2013, Newsday), Campbell (Aug 29, 1981, New York Times), plus Ingalls (2017, JSTOR).',
+				'Remaining 7 ProQuest newspaper archive links (1967 NYT; 1987, 1993, 1996, 2014, 2015, 2016 Newsday) are not freely indexed on publisher sites; kept working SBU EZProxy URLs (with TLS ".com." typos repaired) and labeled them "ProQuest Archive (SBU Library login required)" in the Bibliography and "[SBU login]" inline in Town Case Histories.'
 			],
-			recommendedAction: 'Decide whether to keep the SBU EZProxy links for enrolled Stony Brook students (perhaps adding an "[SBU Login]" note) or swap any publicly available articles to open publisher URLs.'
+			recommendedAction: 'Resolved — public readers now get direct Newsday/NYT links wherever available and clear SBU Library login labels on archive-only ProQuest citations.'
 		},
 
 		// ═══════════════════════════════════════════════════════════════════════

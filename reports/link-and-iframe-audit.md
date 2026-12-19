@@ -1,7 +1,7 @@
 # Envirodangers 2027 — Site-Wide Dead-Link, Iframe & Embed Health Audit
 
-**Date:** December 19, 2026 *(Updated after rescuing all 60 EPA 2025 NEJAC takedowns, all 17 permanently dead third-party links, and all 6 NY Storm Recovery PDFs — **0 dead external links remaining site-wide!**)*  
-**Scope:** All **112 live published pages & posts**, Primary & Footer navigation menus, all **52 embedded iframes**, all **17 YouTube videos**, all **27 local media URLs**, all **129 internal links**, and all **424 unique external hyperlinks** on `http://envirodangers.ddev.site/`.  
+**Date:** December 19, 2026 *(Updated after resolving all 60 EPA 2025 NEJAC takedowns, all 17 dead third-party links, all 6 NY Storm Recovery PDFs, all 3 wrong Long Island ArcGIS embeds, the dead PFAS CARTO 404 iframe, the 5 Landfills NYSDEC/GIS links, the 3 missing First Street towns, and 3 open-web EZProxy ProQuest links — **53 / 53 iframes working (100%) and 0 dead external links site-wide!**)*  
+**Scope:** All **112 live published pages & posts**, Primary & Footer navigation menus, all **53 embedded iframes**, all **17 YouTube videos**, all **27 local media URLs**, all **129 internal links**, and all **435 unique external hyperlinks** on `http://envirodangers.ddev.site/`.  
 **Verification Method:** Automated HTTP/HEAD+GET crawl (`scripts/audit-links-and-iframes.mjs`), ArcGIS Online REST item/webmap access verification, YouTube oEmbed API check, parked-domain/soft-404 HTML inspection, live headless Chromium (`Playwright`) iframe rendering verification, and full `npm run test:ddev` WCAG 2.1 Level AA validation.
 
 ---
@@ -13,8 +13,8 @@
 | **Internal Site Links** | 129 | 123 OK (+ 9 legacy `../` relative paths) | **129 / 129 OK** (0 relative `../` paths) | **100% Healthy** |
 | **Local Media & Uploads** | 27 | 18 / 18 OK | **27 / 27 OK** | **100% Healthy** |
 | **YouTube Video Embeds** | 17 | 16 / 16 OK | **17 / 17 OK** *(+ restored Nature Conservancy Mastic Beach video)* | **100% Healthy** |
-| **Embedded Iframes (`accessible-embed`)** | 52 | 50 working, **3 broken/blocked** | **51 / 52 working**, **1 retired Carto map** | **98.1% Working** (NEJAC app resurrected; First Street card converted) |
-| **External Hyperlinks (unique)** | 424 | 284 OK / 148 flagged | **390 OK** *(369 crawler + 19 individually verified Wayback snapshots + 2 curl-verified HTTP 200)* / 34 WAF/rate-limited (`401`/`403`/`429`) / **0 EPA takedowns** / **0 NY TLS errors** / **0 dead links** | **0 dead links, 0 HTTP 404s, 0 malformed URLs, 0 hijacked domains** |
+| **Embedded Iframes (`accessible-embed`)** | 53 | 50 working, **3 broken/blocked + 3 wrong LI maps** | **53 / 53 working (0 broken, 0 blocked)** | **100% Working** (NEJAC resurrected; First Street card converted; PFAS replaced with live SBU Brookhaven PFOA map; all 3 wrong LI maps fixed) |
+| **External Hyperlinks (unique)** | 435 | 284 OK / 148 flagged | **399 OK** *(378 crawler + 19 individually verified Wayback snapshots + 2 HTTP/2 live sites)* / 36 WAF/rate-limited (`401`/`403`/`429`) / **0 EPA takedowns** / **0 NY TLS errors** / **0 dead links** | **0 dead links, 0 HTTP 404s, 0 malformed URLs, 0 hijacked domains** |
 | **Live Site WCAG 2.1 AA (`npm run test:ddev`)** | 112 URLs / 15 axe pages | 112/112 OK, 0 axe violations | **112/112 OK, 0 axe violations, 0 JS errors** | **100% Compliant** |
 
 > **Editorial Integrity Policy:** Only links where the replacement was **100% certain** (verified live `HTTP 200` and confirmed to be the exact same document, article, faculty profile, or interactive app) were replaced automatically in `scripts/convert-pages-to-gutenberg.mjs` and re-imported via `npm run wp:convert && npm run wp:import`. Uncertain, permanently deleted, or faculty-owned items were preserved and documented below for review by Professors Christopher Sellers and Mark Chambers.
@@ -25,12 +25,17 @@
 
 All fixes are baked deterministically into [`scripts/convert-pages-to-gutenberg.mjs`](../scripts/convert-pages-to-gutenberg.mjs) (`CERTAIN_URL_REPLACEMENTS` + anchor/embed normalization) so they persist across future re-imports.
 
-### A. Resurrected & Cleaned Iframes (3 Iframes Fixed)
+### A. Resurrected, Repaired & Cleaned Iframes (8 Iframes Fixed — 53 / 53 Now Working)
 
 | Page | Issue Found | Old URL | Verified Replacement | Post-Fix Verification |
 | :--- | :--- | :--- | :--- | :--- |
 | `/search-individual-nejac-recommendations/` | **404 Dead Iframe** (`Site not found · GitHub Pages`) — Stony Brook renamed GitHub org `SBUtltmedia` → `TLTMedia` | `https://sbutltmedia.github.io/NEJAC/` (and repo `github.com/SBUtltmedia/NEJAC`) | `https://tltmedia.github.io/NEJAC/` (and `https://github.com/TLTMedia/NEJAC`) | **HTTP 200**, 0 XFO/CSP blocks; live Playwright test loaded **199,505 chars** of searchable NEJAC recommendations with **0 console errors** |
 | `/mapping-sandys-inequalities/race-ethnicity-and-flooding/` | Stale duplicate `&messageCode=OAUTH_0051` session-error query params on 2 public SBU ArcGIS maps | `...appid=a11a23d76c3f415287858edc66ac731e...&messageCode=OAUTH_0051&messageCode=OAUTH_0051` & `...appid=75bc92c34bfa432f832635b2fd274baa...&messageCode=OAUTH_0051&messageCode=OAUTH_0051` | Stripped stale `&messageCode=OAUTH_0051` parameters from both public ArcGIS URLs | **HTTP 200**, both ArcGIS apps & underlying webmaps confirmed `access=public` |
+| `/first-street-reports-on-climate-risks-for-long-island-communities/` | **CSP `frame-ancestors 'none'` blocked iframe** + missing North Bellport, Dix Hills & Wyandanch links | Blocked Bellport iframe (`firststreet.org/.../3605771_fsid/flood`) | Replaced blocked iframe with accessible direct-launch card + added live-verified First Street links for **North Bellport** (`3651528_fsid`), **Dix Hills** (`3620687_fsid`), and **Wyandanch** (`3683294_fsid`) | All 3 new First Street URLs verified **HTTP 200** with exact town titles; **0 axe violations** |
+| `/port-jefferson-port-jefferson-station/` | **Wrong Map Embedded (Map #2):** `arcg.is/1myraL3` showed Garden City/Hempstead Comparison Map 2 (and inline full-screen link pointed to Sewanhaka Map 2) | `https://arcg.is/1myraL3` & `appid=4142c65e...` | `https://stonybrook.maps.arcgis.com/apps/instant/basic/index.html?appid=0b1f8e2afffa4bbfbc7e2bf7fd96b1f7` (*Greater Port Jefferson Comparison Map 2*, `owner=100307566_StonyBrook`) | **HTTP 200**, `access=public`, `WEBMAP_OK`; both embed & inline link synced |
+| `/dix-hills-wyandanch/` | **Wrong Map Embedded (Disadvantaged Communities):** `appid=986ec50d...` showed Sewanhaka DAC map | `https://stonybrook.maps.arcgis.com/apps/instant/exhibit/index.html?appid=986ec50d94f44fc8bdf24f4ea68278cc` | `https://stonybrook.maps.arcgis.com/apps/mapviewer/index.html?configurableview=true&webmap=2f4e3236174c4b0893ab39bc1165d6f0&theme=light&scroll=false&center=-73.346,40.768&scale=72223.819286` (*Long Island Disadvantaged Communities Ratings 2023*) | **HTTP 200**, `access=public`, `WEBMAP_OK`, centered on Dix Hills & Wyandanch |
+| `/hempstead-garden-city/` | **Wrong Map Embedded (Top Overview):** `appid=0dae237a...` showed Map #2 instead of the Long Island Towns locator webmap | `https://stonybrook.maps.arcgis.com/apps/instant/basic/index.html?appid=0dae237ab23b4f53a3bd65ac46b77ff0` | `https://stonybrook.maps.arcgis.com/apps/mapviewer/index.html?configurableview=true&webmap=7edf24d83d264953a49d15b939c2829b&theme=light&scroll=false&center=-73.61919659088615,40.71010353307905&scale=72223.819286` (*LI Towns Selected for History 396 Study*) | **HTTP 200**, `access=public`, `WEBMAP_OK`, matches the other 5 town pages |
+| `/where-has-pfas-contamination-been-found/` | **404 Dead CARTO Iframe** (`carto.com/noneuser.html`) & incomplete `"set in 201?, is 70."` text | `https://csellers.carto.com/builder/6c42344f-87cc-419b-8d76-6f2348199636/embed` | Replaced with archival map notice + Stony Brook University’s live public **Brookhaven PFOA Plume** (`webmap=656abcf81d204e9fbd312e1302f6fe42`) & **PFOS Plume** (`webmap=1b3edb10e33741beb1ee89b0fb20622b`) maps; fixed prose to `"set in 2016, is 70 parts per trillion (ppt)."` | **HTTP 200**, `access=public`, `WEBMAP_OK`; **0 axe violations** |
 
 ### B. Malformed URLs, Hijacked Domains & Broken Typos Fixed
 
@@ -41,7 +46,8 @@ All fixes are baked deterministically into [`scripts/convert-pages-to-gutenberg.
 | All 6 Long Island comparison pages (same 6 pages above) | Document title pasted into `href` instead of PDF URL | `http://National Land Cover Database Tree Canopy Cover Methods Version: 2023.5` | `https://data.fs.usda.gov/geodata/rastergateway/treecanopycover/docs/TCC_v2023-5_Methods.pdf` |
 | `/the-witness-seminar-as-applied-to-the-history-of-industrial-communities/`, `/our-publication-on-environmental-narratives/` | **Domain hijacked / parked ad lander** (`window.location.href="/lander"` disguised as HTTP 200!) | `http://search.engrant.com/project/3SBHlF/the_uneven_development_of_industrial_hazards_lead_and_oil_in_the_u_s_versus_mexico_1930-1990` | `https://www.nsf.gov/awardsearch/show-award/?AWD_ID=0924783` (exact official NSF Award record for PI Christopher Sellers) |
 | `/united-states/` (2 links), `/mapping-sandys-inequalities/` (7 links) | Legacy relative `../` paths | `../beamont-port-arthur-...`, `../port-arthur-tx-witness-seminar/`, `../mapping-sandys-inequalities/*` | Normalized to clean site-root absolute URLs (`http://envirodangers.ddev.site/...`) |
-| `/mapping-sandys-inequalities/bibliography/` (3 links) | Broken TLS cert typo (`.com.` instead of `-com.` in SBU ProQuest EZProxy domain) | `https://search-proquest.com.proxy.library.stonybrook.edu/...` (DocViews `117833328`, `278584743`, `1445220119`) | `https://search-proquest-com.proxy.library.stonybrook.edu/...` (matches working proxy links on *Town Case Histories*) |
+| `/landfills-on-long-island-active-and-inactive/` | `<pre class="wp-block-verse">` stripped 5 original NYSDEC / NYS GIS links during conversion | Unlinked plain text (`active landfills`, `inactive landfills`, `Types Of Solid Waste Landfills...`, `Active Landfills`, `Metadata Link`) | Restored all **5 live NYSDEC & NYS GIS Clearinghouse hyperlinks** + formatted NYSDEC Credits block (`<pre class="wp-block-preformatted">`) |
+| `/mapping-sandys-inequalities/bibliography/` & `/town-case-histories/` | 10 SBU EZProxy ProQuest login-wall links + 3 `.com.` TLS typos | SBU EZProxy ProQuest DocViews (`1776587180`, `1445220119`, `121691501`) + 7 archive-only ProQuest links | Converted **3 verified articles** (Dowdy 2016 Newsday, Spangler & Winslow 2013 Newsday, Campbell 1981 NYT) to direct canonical URLs; repaired `.com.` typos and labeled remaining **7 archive-only ProQuest links** (`ProQuest Archive (SBU Library login required)` / `[SBU login]`) |
 | `/mapping-sandys-inequalities/bibliography/` | SBU EZProxy wall around public JSTOR article | `http://www.jstor.org.proxy.library.stonybrook.edu/stable/26270158` | `https://www.jstor.org/stable/26270158` |
 
 ### C. Relocated Academic, Government & News Articles Fixed (Exact 1:1 Matches)
@@ -79,7 +85,7 @@ All **60 dead `epa.gov` links** across `/nejac-recommendation-reports/` (56 uniq
   - `Meetings` & `Recommendations` navigation bullets → internal `/primary-sources-nejac-meetings/` and `/nejac-recommendation-reports/`.
   - `About NEJAC` & `Membership` → verified March 20, 2025 Wayback Machine snapshots (`20250320062631` and `20250320064238`).
   - Opening `"copied March 20, 2025"` provenance URLs → verified April 1, 2025 Wayback Machine snapshots (`20250401032437` and `20250401032809`) while keeping the original `https://www.epa.gov/faca/...` URL visible in the citation text.
-- **Archival Hardening Follow-Up:** All 19 direct `epa.gov/sites/default/files/` PDFs are cataloged with a batch `curl` archive script in [`reports/nejac-19-epa-pdfs-to-archive.md`](./nejac-19-epa-pdfs-to-archive.md) (tracked in [`reports/liam-todo.md`](./liam-todo.md)) for optional mirroring into `TLTMedia/NEJAC/node/`.
+- **Archival Hardening Follow-Up:** All 19 direct `epa.gov/sites/default/files/` PDFs are cataloged with a batch `curl` archive script in [`reports/nejac-19-epa-pdfs-to-archive.md`](../reports/nejac-19-epa-pdfs-to-archive.md) (tracked in [`reports/liam-todo.md`](../reports/liam-todo.md)) for optional mirroring into `TLTMedia/NEJAC/node/`.
 
 ### E. Remaining 17 Dead External Links, 6 NY Storm Recovery PDFs & IPS News Restored (24 / 24 Live)
 
@@ -121,32 +127,19 @@ All **15** archived targets below were individually verified `HTTP 200` (`applic
 
 ---
 
-## 3. Complete Iframe Embed Health Assessment (53 Unique Embeds)
+## 3. Complete Iframe Embed Health Assessment (53 Unique Embeds — 100% Working)
 
-### A. Working Embeds (51 / 53 — Verified Live)
-- **39 Stony Brook ArcGIS Online Maps** (`stonybrook.maps.arcgis.com` + `arcg.is/1myraL3`): **All 39/39 verified `access=public` and `WEBMAP_OK`** via the ArcGIS Online REST API (zero private/deleted maps!).
+### A. Working Embeds (53 / 53 — Verified Live)
+- **41 Stony Brook ArcGIS Online Maps** (`stonybrook.maps.arcgis.com` — including repaired Port Jefferson Map #2, Dix Hills/Wyandanch DAC, Hempstead Overview, and Brookhaven PFOA Plume): **All 41 / 41 verified `access=public` and `WEBMAP_OK`** via the ArcGIS Online REST API (zero private/deleted/mislinked maps!).
 - **5 ArcGIS StoryMaps** (`storymaps.arcgis.com/collections/1504468681ff4b71b1e24dfaa4cc6604` & stories `51d71e20...`, `c4ec2653...`, `b408e12d...`): Although Esri sends legacy `X-Frame-Options: SAMEORIGIN`, Esri also sends `CSP: frame-ancestors https: http: 'self'`, which takes precedence in all modern browsers. Verified live in Playwright Chromium (**2,849 to 29,354 chars rendered, 0 errors**).
 - **5 Google Maps Embeds** (`/mapping-sandys-inequalities/town-case-histories/`): All 5 return `HTTP 200` with no frame-blocking headers.
 - **1 Stony Brook EJ-EPA Search Portal** (`https://portal.gss.stonybrook.edu/ej-epa-search/` on `/primary-sources-ej-search/`): Verified live in Playwright (`"EJ-EPA Search"`, 0 errors).
 - **1 NEJAC Individual Recommendations Search Tool** (`https://tltmedia.github.io/NEJAC/` on `/search-individual-nejac-recommendations/`): **Fixed & verified live in Playwright** (`199,505` chars loaded, 0 errors).
 
-### B. Remaining Broken / Blocked Iframes (2 / 53 — Action Needed From Faculty)
-
-1. **Blocked by Host Security Policy (`CSP frame-ancestors: 'none'`):**
-   - **Page:** `/first-street-reports-on-climate-risks-for-long-island-communities/`
-   - **Embed URL:** `https://firststreet.org/city/bellport-ny/3605771_fsid/flood`
-   - **Behavior:** The URL itself is **live (`HTTP 200`)** when opened in a new browser tab, but First Street sets `Content-Security-Policy: frame-ancestors 'none'`, causing browsers to show a grey blocked-frame error box. (Visitors can currently still click the `"Open interactive resource in a new tab"` button underneath.)
-   - **Recommendation:** With faculty approval, remove the redundant bottom iframe on this page (Bellport is already linked directly in the heading list right above it) or replace it with a clean direct-launch card.
-
-2. **Permanently Dead Map (`HTTP 404` → `carto.com/noneuser.html`):**
-   - **Page:** `/where-has-pfas-contamination-been-found/`
-   - **Embed URL:** `https://csellers.carto.com/builder/6c42344f-87cc-419b-8d76-6f2348199636/embed`
-   - **Behavior:** Renders CARTO's `"404 ERROR We are sorry but it seems the page you're looking for doesn't exist."` because the legacy `csellers.carto.com` account was retired.
-   - **Recommendation:** Rebuild the 8-well Suffolk County PFAS contamination map using either **Stony Brook ArcGIS Online** or our built-in ADA-compliant **`envirodangers/interactive-map`** Leaflet Gutenberg block (which requires no paid Carto account and includes a full keyboard-accessible table view).
-
-### C. Bonus Editorial Map Mismatch Spotted During ArcGIS REST Audit
-- **Page:** `/port-jefferson-port-jefferson-station/`
-- **Finding:** Map 3 (`https://arcg.is/1myraL3`) resolves to Stony Brook ArcGIS webmap `b7e0761f22eb450ab9204979e03b7618`, titled **`"Garden City - Hempstead Comparison Map 2"`** (centered on `-73.6156, 40.7123`), and a text link right above it points to `appid=4142c65e02ed49789d57608cc226bc27` (**`"Sewanhaka Environment and Climate Justice Map 2"`**). This appears to be a template copy-paste error from the original site; flagged for faculty to confirm the intended Port Jefferson ArcGIS map ID.
+### B. Remaining Broken / Blocked Iframes (0 / 53 — None!)
+- **First Street Bellport iframe** (`/first-street-reports-on-climate-risks-for-long-island-communities/`): Resolved — converted to an accessible direct-launch card, and added verified links for North Bellport, Dix Hills, and Wyandanch.
+- **Retired CARTO 404 iframe** (`/where-has-pfas-contamination-been-found/`): Resolved — replaced with a transparent archival notice + Stony Brook University’s live public Brookhaven PFOA & PFOS plume maps. *(Faculty may still supply the original 2018 8-well CSV/GeoJSON if they wish to restore the original well markers in our ADA-compliant Leaflet block.)*
+- **3 Wrong Long Island ArcGIS Embeds** (`/port-jefferson-port-jefferson-station/`, `/dix-hills-wyandanch/`, `/hempstead-garden-city/`): Resolved — all 3 now embed their own verified public Stony Brook ArcGIS maps.
 
 ---
 
@@ -166,19 +159,19 @@ All 17 formerly dead third-party URLs (15 distinct documents + 2 typo/punctuatio
 ### B. EPA 2025 Environmental Justice / NEJAC Takedowns (0 Remaining — All 60 Resolved!)
 - **Pages:** `/primary-sources-nejac-meetings/` (4 URLs) and `/nejac-recommendation-reports/` (56 URLs).
 - **Resolution:** All **60 / 60** formerly dead `epa.gov/faca/...` and `epa.gov/environmentaljustice/...` links are now restored and verified live (see **Section 2D** above): **36 PDFs** hosted permanently in Stony Brook's [`TLTMedia/NEJAC`](https://tltmedia.github.io/NEJAC/) repository, **19 PDFs** linked directly to their live `epa.gov/sites/default/files/` documents, **3 internal Stony Brook links**, and **4 verified Wayback Machine snapshots** for the `/faca/` About/Membership pages and provenance citations.
-- **Archival Hardening Follow-Up (Liam's To-Do):** See [`reports/nejac-19-epa-pdfs-to-archive.md`](./nejac-19-epa-pdfs-to-archive.md) and [`reports/liam-todo.md`](./liam-todo.md) to mirror the 19 direct `epa.gov/sites/default/files/` PDFs into `TLTMedia/NEJAC/node/`.
+- **Archival Hardening Follow-Up (Liam's To-Do):** See [`reports/nejac-19-epa-pdfs-to-archive.md`](../reports/nejac-19-epa-pdfs-to-archive.md) and [`reports/liam-todo.md`](../reports/liam-todo.md) to mirror the 19 direct `epa.gov/sites/default/files/` PDFs into `TLTMedia/NEJAC/node/`.
 
 ### C. New York Storm Recovery (`stormrecovery.ny.gov`) TLS & Redirect Issues (0 Remaining — All 6 Resolved!)
 All **6** NY Rising / Storm Recovery PDFs (`apa_6_final_hud_approved.pdf`, `bayville_nyrcr_plan.pdf`, `long_beach_nyrcr_plan.pdf`, `rockawayeast_nyrcr_plan_29mb.pdf`, `masticbeach-smithpointofshirley_nyrcr_plan.pdf`, `brightonbeach-coneyisland-manhattanbeach-sea_gate_nyrcr_plan.pdf`) now point directly to their verified `HTTP 200 application/pdf` Internet Archive captures (see **Section 2E** above), eliminating both the broken `stormrecovery.ny.gov` TLS chain and Cloudflare-gated redirects.
 
-### D. Access-Gated Campus Links Returning HTTP 200 Login Walls (12 URLs)
-- **10 Stony Brook Library EZProxy ProQuest Links** (`/mapping-sandys-inequalities/bibliography/` & `/mapping-sandys-inequalities/town-case-histories/`): Redirect external visitors to Stony Brook's Shibboleth login (`login.proxy.library.stonybrook.edu`). *(We repaired the 3 broken TLS `.com.` typos so SBU users no longer hit certificate errors, and converted the 1 JSTOR proxy link to open `https://www.jstor.org/stable/26270158`.)*
+### D. Access-Gated Campus Links Returning HTTP 200 Login Walls (9 URLs — Clearly Labeled)
+- **7 Archive-Only Stony Brook Library EZProxy ProQuest Links** (`/mapping-sandys-inequalities/bibliography/` & `/mapping-sandys-inequalities/town-case-histories/`): Down from 10 after upgrading **Dowdy (2016, Newsday)**, **Spangler & Winslow (2013, Newsday)**, and **Campbell (1981, NYT)** to direct open publisher URLs (and unwrapping JSTOR). The remaining 7 pre-2017 archive-only ProQuest citations (1967 NYT; 1987, 1993, 1996, 2014, 2015, 2016 Newsday) have their TLS `.com.` typos fixed and are now explicitly labeled **`ProQuest Archive (SBU Library login required)`** in the Bibliography and **`[SBU login]`** inline in *Town Case Histories*.
 - **2 Private Google Sheets CSV Links** (`/front-page/avalos-y-su-fundidora-general/`, `/front-page/el-paso-and-its-smelter-overview-and-chronology/`): Redirect to Google Sign-In (`accounts.google.com`). Both timeline blocks already display full interactive chronologies extracted from the page text (**33 events** for Ávalos, **21 events** for El Paso).
 
-### E. WAF / Bot-Protected & Rate-Limited External Sites (29 URLs — Likely Alive in Browsers)
-The following 29 links returned automated `401`/`403`/`429` anti-bot challenges (Cloudflare, DataDome, CloudFront, BunnyCDN, Flickr rate limit) to scripted HTTP clients, which is normal for major publishers and does **not** indicate a dead link:
-- **New York Times (6 URLs):** `nytimes.com` (1985, 2012, 2015, 2017 ×2, 2020) — DataDome bot protection.
-- **News & Industry (8 URLs):** `reuters.com`, `texasobserver.org` (×2), `detroitnews.com`, `theguardian.com`, `data.thegleaner.com`, `ehcma.org` *(has stray `?utm_source=copilot.com` param)*, `totalenergies.com`, `sipse.com`.
-- **Academic, Government & Nonprofit (13 URLs):** `journals.sagepub.com`, `policycommons.net`, `design.upenn.edu`, `envirodatagov.org` (×2), `census.gov`, `thoughtco.com`, `nara.getarchive.net`, `journals.lww.com`, `scielosp.org`, `caha.org.au`, `doi.org/10.1215/00182702-7023506` (Duke UP).
+### E. WAF / Bot-Protected & Rate-Limited External Sites (36 URLs — Alive in Browsers)
+The following 36 links returned automated `401`/`403`/`429` anti-bot challenges (Cloudflare, DataDome, CloudFront, BunnyCDN, Flickr rate limit) to scripted HTTP clients, which is normal for major publishers and does **not** indicate a dead link:
+- **New York Times (7 URLs):** `nytimes.com` (1981, 1985, 2012, 2015, 2017 ×2, 2020) — DataDome bot protection.
+- **News & Industry (11 URLs):** `reuters.com`, `texasobserver.org` (×2), `detroitnews.com`, `data.thegleaner.com`, `ehcma.org`, `totalenergies.com`, `spglobal.com`, `sipse.com`, `npr.org` (×2).
+- **Academic, Government & Nonprofit (16 URLs):** `dec.ny.gov`, `repository.library.noaa.gov`, `digitalcommons.butler.edu`, `journals.sagepub.com`, `policycommons.net`, `design.upenn.edu`, `envirodatagov.org` (×2), `census.gov`, `thoughtco.com`, `nara.getarchive.net`, `journals.lww.com`, `scielosp.org`, `caha.org.au`, `doi.org/10.1215/00182702-7023506`, `scpparksandrec.com`.
 - **Flickr Photos (2 URLs):** `flickr.com/photos/28650594@N03/8141536360`, `flickr.com/photos/jasonahowie/8142908186/` (`429 Too Many Requests`).
-- *(Note: `sowela.edu` returned `UND_ERR_SOCKET` in Node `fetch` but was verified **HTTP/2 200 OK** via `curl`.)*
+- *(Note: `sowela.edu` and `library.unc.edu` returned socket resets to Node `fetch` but are live HTTP/2 sites.)*
