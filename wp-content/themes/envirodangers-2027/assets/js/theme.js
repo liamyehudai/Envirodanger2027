@@ -249,6 +249,66 @@
 		}
 	});
 
+	// 3b. Viewport-aware positioning for multi-level desktop navigation flyouts
+	const navRoot = document.querySelector('.ed-nav-bar .wp-block-navigation');
+	if (navRoot) {
+		const positionSubmenu = function (li) {
+			const responsive = navRoot.querySelector('.wp-block-navigation__responsive-container');
+			if (responsive && responsive.classList.contains('is-menu-open')) return;
+
+			const sub = li.querySelector(':scope > .wp-block-navigation__submenu-container');
+			if (!sub) return;
+			const isNested = Boolean(
+				li.parentElement && li.parentElement.classList.contains('wp-block-navigation__submenu-container')
+			);
+
+			sub.classList.remove('ed-submenu-flip-left', 'ed-submenu-align-right');
+			li.classList.remove('ed-submenu-item-flipped');
+			sub.style.removeProperty('--ed-submenu-shift-y');
+
+			window.requestAnimationFrame(function () {
+				const rect = sub.getBoundingClientRect();
+				if (rect.width === 0 || rect.height === 0) return;
+
+				if (isNested) {
+					if (rect.right > window.innerWidth - 12) {
+						const parentRect = li.getBoundingClientRect();
+						if (parentRect.left - rect.width >= 12) {
+							sub.classList.add('ed-submenu-flip-left');
+							li.classList.add('ed-submenu-item-flipped');
+						}
+					}
+
+					if (rect.bottom > window.innerHeight - 16) {
+						const overflowY = rect.bottom - (window.innerHeight - 16);
+						const maxUpShift = Math.max(0, rect.top - 16);
+						const shift = Math.min(overflowY, maxUpShift);
+						if (shift > 0) {
+							sub.style.setProperty('--ed-submenu-shift-y', -Math.round(shift) + 'px');
+						}
+					}
+				} else if (rect.right > window.innerWidth - 12) {
+					sub.classList.add('ed-submenu-align-right');
+				}
+			});
+		};
+
+		navRoot.querySelectorAll('.wp-block-navigation-item.has-child').forEach(function (li) {
+			li.addEventListener('pointerenter', function () {
+				positionSubmenu(li);
+			});
+			li.addEventListener('focusin', function () {
+				positionSubmenu(li);
+			});
+			const toggle = li.querySelector(':scope > .wp-block-navigation-submenu__toggle');
+			if (toggle) {
+				toggle.addEventListener('click', function () {
+					positionSubmenu(li);
+				});
+			}
+		});
+	}
+
 	// 4. Progressive "On This Page" Table of Contents for long narrative pages (>= 4 H2s)
 	const mainContent = document.querySelector('.ed-main:not(.ed-main--home) .wp-block-post-content');
 	if (mainContent && !mainContent.querySelector('.ed-hub-quickjump, .ed-sitemap')) {

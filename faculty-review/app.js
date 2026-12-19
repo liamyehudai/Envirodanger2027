@@ -323,27 +323,29 @@
 		{
 			id: 'p2-epa-2025-takedowns',
 			priority: 'p2',
+			defaultStatus: 'done',
 			category: 'Broken Maps & Links',
-			owner: 'Faculty Decision',
+			owner: 'Faculty + Web',
 			report: 'Link & Iframe Audit',
-			title: 'EPA 2025 Takedowns: 60 Dead epa.gov Links Across NEJAC Primary Source Pages',
-			summary: 'All 60 epa.gov/faca/ and epa.gov/environmentaljustice/ links on the two NEJAC pages now return HTTP 404 after 2025 EPA web removals.',
+			title: 'EPA 2025 Takedowns: All 60 Dead epa.gov NEJAC Links Restored (Resolved)',
+			summary: 'All 60 dead epa.gov/faca/ and epa.gov/environmentaljustice/ links across both NEJAC primary source pages have been verified live and restored (36 via Stony Brook’s TLTMedia/NEJAC archive, 19 via live direct epa.gov/sites/default/files/ PDFs, plus internal SBU links and March/April 2025 Internet Archive snapshots).',
 			pages: ['/nejac-recommendation-reports/', '/primary-sources-nejac-meetings/'],
 			details: [
-				'56 dead EPA links on /nejac-recommendation-reports/ and 4 dead EPA links on /primary-sources-nejac-meetings/.',
-				'Both pages already note they were mirrored from epa.gov on March 20, 2025.',
-				'Good news: Stony Brook’s resurrected interactive NEJAC Recommendations viewer (/search-individual-nejac-recommendations/) and EJ-EPA Search (/primary-sources-ej-search/) are 100% live.'
+				'36 NEJAC recommendation reports now link permanently to Stony Brook’s own GitHub Pages PDF archive at https://tltmedia.github.io/NEJAC/node/*.pdf (immune to future federal takedowns).',
+				'19 EPA response letters and additional reports (not yet mirrored in TLTMedia/NEJAC) were recovered from pre-2025 Wayback HTML captures and now link directly to their live official PDFs at https://www.epa.gov/sites/default/files/...pdf (all 19 verified HTTP 200 application/pdf).',
+				'5 /faca/ navigation & provenance links updated: "Search all NEJAC Recommendations", "Meetings", and "Recommendations" point to Stony Brook’s own live NEJAC pages, while "About NEJAC", "Membership", and the two March 20, 2025 provenance citations point to verified Internet Archive snapshots.'
 			],
-			recommendedAction: 'Decide whether to leave the original epa.gov URLs as historical provenance with a prominent archive note, OR append Internet Archive (Wayback Machine) mirror links alongside each report.'
+			recommendedAction: 'Resolved — 0 dead epa.gov links remain site-wide. Optional future hardening: mirror the 19 direct epa.gov/sites/default/files/ PDFs into Stony Brook’s TLTMedia/NEJAC/node/ repository for complete self-hosted permanence.'
 		},
 		{
 			id: 'p2-17-dead-links-nyrcr',
 			priority: 'p2',
+			defaultStatus: 'done',
 			category: 'Broken Maps & Links',
-			owner: 'Student / RA',
+			owner: 'Faculty + Web',
 			report: 'Link & Iframe Audit',
-			title: '17 Permanently Dead External Links & 6 Redirected stormrecovery.ny.gov PDFs',
-			summary: 'After automatically fixing 34 certain broken URLs, 17 permanently dead third-party links and 6 NY Rising (NYRCR) PDF redirects need editorial replacement choices.',
+			title: '17 Dead External Links & 6 stormrecovery.ny.gov PDFs: All 24 Restored (Resolved)',
+			summary: 'All 17 previously dead third-party links, all 6 TLS-broken/redirected NY Rising (stormrecovery.ny.gov) PDFs, and the HTTP IPS News link have been verified live and restored via exact relocated publisher URLs or verified HTTP 200 Internet Archive PDF/HTML captures.',
 			pages: [
 				'/mapping-sandys-inequalities/bibliography/',
 				'/mapping-sandys-inequalities/town-case-histories/',
@@ -355,16 +357,49 @@
 				'/concrete-precedents-and-possibilities-for-refineries-to-better-address-community-priorities/'
 			],
 			details: [
-				'Ready-to-approve candidates: ITRC PFAS Fact Sheet (2022 edition available), Prof. Arthur McIvor bio (Strathclyde Archives HTTP 200), NSW Upper Hunter air quality portal.',
-				'Dead news/org links needing Wayback Machine links or removal: 2 Newsday articles, Time Nation, NY Daily News, Nature Conservancy Mastic Beach, USACE Bayville fact sheet, 2 Milenio 2015 articles, UAEMex PDF, Australian Mining, AEP CEQA PDF, EnergyHire job board.',
-				'6 NY Storm Recovery PDFs (Bayville, Long Beach, Rockaway East, Mastic Beach, Coney Island, APA 6) now redirect generically to hcr.ny.gov/resilient-homes-and-communities and have an incomplete TLS cert on stormrecovery.ny.gov.'
+				'Live publisher relocations (HTTP 200): Newsday FEMA insurance review (d95063), both 2015 Milenio Ávalos articles (Jan 16 lead testing & June 15 PGR complaint), Australian Mining 2013 Camberwell court report, The Nature Conservancy’s official YouTube upload of "It’s Imperative – Mastic Beach" (Red Vault Productions), EnergyHire’s live job board, and HTTPS Inter Press Service.',
+				'Exact verified Internet Archive PDF & article captures (HTTP 200): AEP CEQA Cumulative Impacts PDF, 2017 ITRC PFAS Fact Sheet (preserving the exact 2017 edition cited in the 2018 essay), Prof. Arthur McIvor’s original Strathclyde profile, USACE Bayville Fact Sheet, Newsday 2013 Raised Homes, TIME 2012 Sandy By the Numbers, NY Daily News 2013 Coney Island, Manuel Sosa et al. UACH Chihuahua jales PDF, and NSW 2012 Upper Hunter Air Quality PDF.',
+				'All 6 NY Rising / Storm Recovery PDFs (Action Plan Amendment 6, Bayville, Long Beach, Rockaway East, Mastic Beach/Smith Point, Brighton Beach/Coney Island/Manhattan Beach/Sea Gate) restored via verified HTTP 200 application/pdf Internet Archive captures (eliminating stormrecovery.ny.gov TLS errors and generic redirects).'
 			],
-			recommendedAction: 'Have an RA verify direct hcr.ny.gov PDF URLs and approve Wayback Machine / candidate replacements listed in reports/link-and-iframe-audit.md.'
+			recommendedAction: 'Resolved — 0 dead external links remain across all 112 published pages. Full URL mapping documented in reports/link-and-iframe-audit.md.'
 		},
 
 		// ═══════════════════════════════════════════════════════════════════════
 		// PRIORITY 3 — MEDIUM (COBALT)
 		// ═══════════════════════════════════════════════════════════════════════
+		{
+			id: 'p3-liam-archive-19-epa-pdfs',
+			priority: 'p3',
+			category: 'Media & Archive',
+			owner: 'Liam (Web / TLT)',
+			report: 'NEJAC Archive Report',
+			title: 'Liam To-Do: Mirror 19 Direct EPA NEJAC PDFs into TLTMedia/NEJAC/node/',
+			summary: '36 of the 55 recovered NEJAC PDFs are already hosted permanently on tltmedia.github.io/NEJAC/node/. The remaining 19 currently load live from epa.gov/sites/default/files/ and should be archived into TLTMedia/NEJAC so they are immune to any future EPA file removal.',
+			pages: ['/nejac-recommendation-reports/'],
+			details: [
+				'Full 19-file inventory, verified live download URLs, and a copy-pasteable batch curl download & verification script are saved in reports/nejac-19-epa-pdfs-to-archive.md.',
+				'Zero filename collisions with the 50 existing PDFs in TLTMedia/NEJAC/node/ (master branch).',
+				'Includes 13 EPA Administrator response letters, 3 NEJAC Chair/recognition letters, the 2013 Permitting report, May 2010 CARE letter, 2007 EJSEAT letter, and 2000 Tribal Consultation Guide.',
+				'Also tracked in reports/liam-todo.md.'
+			],
+			recommendedAction: 'Run the batch curl script from reports/nejac-19-epa-pdfs-to-archive.md inside a clone of github.com/TLTMedia/NEJAC, push to master, then swap the 19 URLs in scripts/convert-pages-to-gutenberg.mjs to tltmedia.github.io/NEJAC/node/ and rebuild.'
+		},
+		{
+			id: 'p3-liam-cas-production-cutover',
+			priority: 'p3',
+			category: 'Media & Archive',
+			owner: 'Liam (Web / TLT)',
+			report: 'Stony Brook CAS Setup Guide',
+			title: 'Liam To-Do: Activate Stony Brook CAS (NetID) Admin Login on Server Cutover',
+			summary: 'Plug-and-play Stony Brook CAS plugin (stonybrook-cas-auth) is installed in standby mode and tested against sso.cc.stonybrook.edu; activate it when migrating to the production Stony Brook server.',
+			pages: ['/'],
+			details: [
+				'Plugin package ready at dist/stonybrook-cas-auth.zip, sample wp-config block at web/wp-config-sbu-cas.sample.php, and full checklist at docs/stonybrook-cas-setup.md.',
+				'Public front-end visitors remain 100% open; only wp-admin / wp-login.php require NetID authentication once SBU_CAS_ENABLED is set to true.',
+				'Also tracked in reports/liam-todo.md.'
+			],
+			recommendedAction: 'Submit DoIT IAM ticket to register the production HTTPS wp-login.php callback URL, pre-create NetID WordPress editor/admin accounts, and flip SBU_CAS_ENABLED to true.'
+		},
 		{
 			id: 'p3-private-google-sheets',
 			priority: 'p3',
@@ -566,8 +601,12 @@
 		return [...DEFAULT_TASKS, ...state.customTasks];
 	}
 
+	const DEFAULT_STATUS_BY_ID = Object.fromEntries(
+		DEFAULT_TASKS.filter((t) => t.defaultStatus).map((t) => [t.id, t.defaultStatus])
+	);
+
 	function getTaskStatus(id) {
-		return state.statuses[id] || 'todo';
+		return state.statuses[id] || DEFAULT_STATUS_BY_ID[id] || 'todo';
 	}
 
 	function getTaskNote(id) {
