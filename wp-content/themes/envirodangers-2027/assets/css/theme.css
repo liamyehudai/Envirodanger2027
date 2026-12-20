@@ -228,7 +228,8 @@ iframe.skiptranslate,
 	align-items: center;
 }
 
-.ed-nav-bar .wp-block-navigation-item__content {
+.ed-nav-bar .wp-block-navigation-item__content,
+.editor-styles-wrapper .ed-nav-bar .wp-block-navigation-item__label {
 	color: #ffffff;
 	text-decoration: none;
 	padding: 0.65rem 0.7rem;
@@ -237,6 +238,56 @@ iframe.skiptranslate,
 	font-weight: 500;
 	line-height: 1.25;
 	white-space: nowrap;
+}
+
+.editor-styles-wrapper .ed-nav-bar .wp-block-navigation-item__label {
+	padding: 0;
+}
+
+/* Clean Site Editor rendering for dynamic theme blocks */
+.editor-styles-wrapper .ed-nav-bar__inner > .wp-block,
+.editor-styles-wrapper .ed-masthead__actions > .wp-block {
+	width: auto !important;
+	max-width: none !important;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+}
+
+.editor-styles-wrapper .ed-nav-bar__inner > .wp-block-envirodangers-nav-search,
+.editor-styles-wrapper .ed-masthead__actions > .wp-block-envirodangers-lang-switcher,
+.ed-editor-ssr-wrap--inline {
+	display: inline-flex;
+	align-items: center;
+	flex: 0 0 auto;
+	width: auto !important;
+}
+
+.editor-styles-wrapper .ed-nav-bar .wp-block-navigation__container {
+	flex-wrap: nowrap;
+}
+
+.ed-editor-ssr-wrap button,
+.ed-editor-ssr-wrap select,
+.ed-editor-ssr-wrap input {
+	pointer-events: none;
+}
+
+.ed-editor-dynamic-pill {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25rem;
+	padding: 0.45rem 0.8rem;
+	border-radius: 6px;
+	border: 1px dashed #94a3b8;
+	background: #f8fafc;
+	color: #1e293b;
+	font-size: 0.82rem;
+	line-height: 1.4;
+}
+
+.ed-editor-dynamic-pill__detail {
+	color: #475569;
 }
 
 .ed-nav-bar .wp-block-navigation__responsive-container:not(.is-menu-open) .wp-block-navigation-item__content:hover,
