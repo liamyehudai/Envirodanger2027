@@ -373,19 +373,19 @@
 		{
 			id: 'p3-liam-archive-19-epa-pdfs',
 			priority: 'p3',
+			defaultStatus: 'done',
 			category: 'Media & Archive',
 			owner: 'Liam (Web / TLT)',
 			report: 'NEJAC Archive Report',
-			title: 'Liam To-Do: Mirror 19 Direct EPA NEJAC PDFs into TLTMedia/NEJAC/node/',
-			summary: '36 of the 55 recovered NEJAC PDFs are already hosted permanently on tltmedia.github.io/NEJAC/node/. The remaining 19 currently load live from epa.gov/sites/default/files/ and should be archived into TLTMedia/NEJAC so they are immune to any future EPA file removal.',
-			pages: ['/nejac-recommendation-reports/'],
+			title: 'Liam To-Do: Mirror 19 Direct EPA NEJAC PDFs into Forked NEJAC Archive (Completed)',
+			summary: 'Forked TLTMedia/NEJAC to github.com/liamyehudai/NEJAC, mirrored all 19 remaining EPA NEJAC PDFs into node/ (commit 5865708), enabled GitHub Pages at https://liamyehudai.github.io/NEJAC/, and switched all 93 NEJAC links and search embeds across the site to the new permanent mirror.',
+			pages: ['/nejac-recommendation-reports/', '/search-individual-nejac-recommendations/'],
 			details: [
-				'Full 19-file inventory, verified live download URLs, and a copy-pasteable batch curl download & verification script are saved in reports/nejac-19-epa-pdfs-to-archive.md.',
-				'Zero filename collisions with the 50 existing PDFs in TLTMedia/NEJAC/node/ (master branch).',
-				'Includes 13 EPA Administrator response letters, 3 NEJAC Chair/recognition letters, the 2013 Permitting report, May 2010 CARE letter, 2007 EJSEAT letter, and 2000 Tribal Consultation Guide.',
-				'Also tracked in reports/liam-todo.md.'
+				'All 19 newly archived EPA response letters, Chair letters, 2013 Permitting report, May 2010 CARE letter, 2007 EJSEAT letter, and 2000 Tribal Consultation Guide verified HTTP 200 application/pdf on https://liamyehudai.github.io/NEJAC/node/.',
+				'All 36 previously mirrored NEJAC reports + the interactive NEJAC Recommendations Search Tool (/search-individual-nejac-recommendations/) now also point to https://liamyehudai.github.io/NEJAC/.',
+				'Updated scripts/convert-pages-to-gutenberg.mjs and reports/liam-todo.md.'
 			],
-			recommendedAction: 'Run the batch curl script from reports/nejac-19-epa-pdfs-to-archive.md inside a clone of github.com/TLTMedia/NEJAC, push to master, then swap the 19 URLs in scripts/convert-pages-to-gutenberg.mjs to tltmedia.github.io/NEJAC/node/ and rebuild.'
+			recommendedAction: 'Resolved — all 55 recovered NEJAC PDFs and the NEJAC search app are now hosted permanently on https://liamyehudai.github.io/NEJAC/.'
 		},
 		{
 			id: 'p3-liam-cas-production-cutover',
