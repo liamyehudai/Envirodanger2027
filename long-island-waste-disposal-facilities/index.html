@@ -89,7 +89,7 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 .wp-container-core-navigation-is-layout-f7a809cf{flex-wrap:nowrap;justify-content:center;}
 /*# sourceURL=core-block-supports-inline-css */
 </style>
-<link rel='stylesheet' id='envirodangers-2027-theme-css' href='../wp-content/themes/envirodangers-2027/assets/css/theme.css?ver=1.4.3' media='all' />
+<link rel='stylesheet' id='envirodangers-2027-theme-css' href='../wp-content/themes/envirodangers-2027/assets/css/theme.css?ver=1.4.4' media='all' />
 <script data-wp-strategy="defer" defer id="envirodangers-accessible-embed-view-script-js" src="../wp-content/plugins/envirodangers-blocks/build/accessible-embed/view.js?ver=22c6d6b388ee20c59e03"></script>
 <script id="wp-importmap" type="importmap">
 {"imports":{"@wordpress/interactivity":"../wp-includes/js/dist/script-modules/interactivity/index.min.js?ver=0c838873c424e941c437"}}
@@ -301,8 +301,8 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 <figure class="ed-block ed-embed wp-block-envirodangers-accessible-embed" data-ed-embed="1" data-base-h="600" data-live-id="ed-embed-1-live" aria-labelledby="ed-embed-1-heading">
 	<div class="ed-embed__header">
 		<h2 id="ed-embed-1-heading" class="ed-embed__title">
-			Long Island Waste Disposal Facilities — ArcGIS Interactive Map		</h2>
-					<p class="ed-embed__summary">ArcGIS Interactive Map for Long Island Waste Disposal Facilities. Use the button below to open this interactive resource in a full-screen browser tab.</p>
+			Long Island Waste Disposal Facilities vs. Demographics &amp; Income (1960–2020)		</h2>
+					<p class="ed-embed__summary">Overlays Long Island’s 4 waste-to-energy combustion facilities, 4 active landfills, and 136 inactive solid waste landfills onto census-tract racial demographics (1960–2020) and income layers (1970–2020). See the complete facility tables and CSV downloads below.</p>
 			</div>
 
 	<div id="ed-embed-1-live" class="ed-sr-only" aria-live="polite" aria-atomic="true"></div>
@@ -312,7 +312,7 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 			id="ed-embed-1-frame"
 			class="ed-embed__iframe"
 			src="https://stonybrook.maps.arcgis.com/apps/instant/basic/index.html?appid=9ef5f6f9d4be4df48a570dd7a5759d54"
-			title="Long Island Waste Disposal Facilities — ArcGIS Interactive Map"
+			title="Long Island Waste Disposal Facilities vs. Demographics &amp; Income (1960–2020)"
 			style="height: 600px;"
 			loading="lazy"
 			allowfullscreen
@@ -322,7 +322,7 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 
 	<figcaption class="ed-embed__footer">
 		<a class="ed-btn ed-btn--primary" href="https://stonybrook.maps.arcgis.com/apps/instant/basic/index.html?appid=9ef5f6f9d4be4df48a570dd7a5759d54" target="_blank" rel="noopener noreferrer">
-			Open interactive resource in a new tab			<span class="ed-sr-only">: Long Island Waste Disposal Facilities — ArcGIS Interactive Map (opens in a new tab)</span>
+			Open Long Island Waste Disposal Facilities map in a new tab			<span class="ed-sr-only">: Long Island Waste Disposal Facilities vs. Demographics &amp; Income (1960–2020) (opens in a new tab)</span>
 		</a>
 
 					<button
@@ -335,6 +335,227 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 				Expand Frame Height			</button>
 			</figcaption>
 </figure>
+
+
+
+<!-- ed-arcgis-data-start -->
+<div class="ed-map-takeaways" role="region" aria-label="Overview of Long Island waste disposal facilities and demographics map">
+	<h3>Accessible Summary: Waste Disposal Facilities vs. Demographics on Long Island</h3>
+	<ul>
+		<li><strong>What this map compares:</strong> Plots Long Island’s 4 waste-to-energy combustion facilities (incinerators), 4 active landfills, and 136 historical/inactive solid waste landfills (Suffolk County: 59, Queens County: 35, Kings County: 25, Nassau County: 16, Kings &amp; Queens County: 1) against census-tract racial demographics (1960, 1970, 1990, and 2020) and household/per-capita income layers (1970–2020).</li>
+		<li><strong>Active waste-to-energy incinerators (4):</strong> Babylon Resource Recovery Facility (West Babylon); Covanta MacArthur Renewable Energy (Ronkonkoma); Hempstead Resource Recovery Facility (Westbury); Huntington Resource Recovery Facility (East Northport).</li>
+		<li><strong>Active landfills (4):</strong> 110 Sand Company Clean Fill Disposal Site (Melville); Blydenburgh Road Landfill Complex (Hauppauge); Brookhaven Waste Management Facility (Yaphank); Port Jefferson Village Clean Fill (Port Jefferson).</li>
+	</ul>
+</div>
+<details class="ed-map-data" open>
+	<summary class="ed-map-data__summary">Accessible Data Table: 4 Waste-to-Energy Combustion Facilities (Incinerators)</summary>
+	<div class="ed-map-data__inner">
+		<p class="ed-map-data__note">Extracted from Stony Brook University’s live ArcGIS Feature Layer (Waste vs. Demographics on Long Island — NYSDEC Combustion Facilities).</p>
+		<div class="ed-map-data__toolbar">
+			<div></div>
+			<div class="ed-map-data__actions">
+				<span class="ed-map-data__count" data-ed-table-count="ed-table-li-combustion-facilities" aria-live="polite">Showing 4 of 4 records</span>
+				<button type="button" class="ed-btn" data-ed-table-csv="long-island-combustion-facilities.csv" data-ed-table-id="ed-table-li-combustion-facilities">Download CSV</button>
+			</div>
+		</div>
+		<div class="ed-map-data__scroll" tabindex="0" role="region" aria-label="Accessible Data Table: 4 Waste-to-Energy Combustion Facilities (Incinerators)">
+			<table id="ed-table-li-combustion-facilities" class="ed-map-data__table">
+				<thead><tr><th scope="col">Facility Name</th><th scope="col">Address</th><th scope="col">City / ZIP</th><th scope="col">Owner / Operator</th><th scope="col">Permit Activity</th></tr></thead>
+				<tbody>
+<tr><td>Babylon Resource Recovery Facility</td><td>125 Gleam St.</td><td>West Babylon NY 11704</td><td>Covanta Babylon Inc</td><td>Combustion &#8211; permit</td></tr>
+<tr><td>Covanta MacArthur Renewable Energy</td><td>4001 Veterans Memorial Highway</td><td>Ronkonkoma NY 11779</td><td>Islip Resource Recovery Agency</td><td>Combustion &#8211; permit</td></tr>
+<tr><td>Hempstead Resource Recovery Facility</td><td>600 Merchants Concourse</td><td>Westbury NY 11590</td><td>Covanta Hempstead Company</td><td>Combustion &#8211; permit</td></tr>
+<tr><td>Huntington Resource Recovery Facility</td><td>99 Townline Rd</td><td>East Northport NY 11731</td><td>Reworld Huntington LLC</td><td>Combustion &#8211; permit</td></tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</details>
+<details class="ed-map-data">
+	<summary class="ed-map-data__summary">Accessible Data Table: 4 Active Landfills on Long Island</summary>
+	<div class="ed-map-data__inner">
+		<p class="ed-map-data__note">Active Long Island solid waste landfills included in this map layer.</p>
+		<div class="ed-map-data__toolbar">
+			<div></div>
+			<div class="ed-map-data__actions">
+				<span class="ed-map-data__count" data-ed-table-count="ed-table-li-waste-active-landfills" aria-live="polite">Showing 4 of 4 records</span>
+				<button type="button" class="ed-btn" data-ed-table-csv="long-island-waste-active-landfills.csv" data-ed-table-id="ed-table-li-waste-active-landfills">Download CSV</button>
+			</div>
+		</div>
+		<div class="ed-map-data__scroll" tabindex="0" role="region" aria-label="Accessible Data Table: 4 Active Landfills on Long Island">
+			<table id="ed-table-li-waste-active-landfills" class="ed-map-data__table">
+				<thead><tr><th scope="col">Facility Name</th><th scope="col">Address</th><th scope="col">City / ZIP</th><th scope="col">Owner</th><th scope="col">Activity Type</th></tr></thead>
+				<tbody>
+<tr><td>110 Sand Company Clean Fill Disposal Site</td><td>136 Spagnolli Road</td><td>Melville NY 11747</td><td>Broad Hollow Estates</td><td>Long Island Landfill</td></tr>
+<tr><td>Blydenburgh Road Landfill Complex</td><td>440 Blydenburgh Road</td><td>Hauppauge NY 11787</td><td>Islip Resource Recovery Agency</td><td>Long Island Landfill</td></tr>
+<tr><td>Brookhaven Waste Management Facility</td><td>350 Horseblock Road</td><td>Yaphank NY 11719</td><td>Town of Brookhaven</td><td>Long Island Landfill</td></tr>
+<tr><td>Port Jefferson Village Clean Fill</td><td>Old Homestead Road</td><td>Port Jefferson NY 11777</td><td>Village of Port Jefferson</td><td>Long Island Landfill</td></tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</details>
+<details class="ed-map-data">
+	<summary class="ed-map-data__summary">Accessible Data Table: 136 Inactive Solid Waste Landfills on Long Island</summary>
+	<div class="ed-map-data__inner">
+		<p class="ed-map-data__note">Complete inactive solid waste landfill point layer from Stony Brook University’s Waste vs. Demographics on Long Island map. Filter by town, county, or facility name, or download as CSV.</p>
+		<div class="ed-map-data__toolbar">
+			<div class="ed-map-data__filter-wrap">
+				<label for="ed-filter-li-waste-inactive-landfills">Filter records:</label>
+				<input id="ed-filter-li-waste-inactive-landfills" type="search" class="ed-map-data__filter" data-ed-table-filter="ed-table-li-waste-inactive-landfills" placeholder="Search by name, city, county…" />
+			</div>
+			<div class="ed-map-data__actions">
+				<span class="ed-map-data__count" data-ed-table-count="ed-table-li-waste-inactive-landfills" aria-live="polite">Showing 136 of 136 records</span>
+				<button type="button" class="ed-btn" data-ed-table-csv="long-island-all-inactive-landfills.csv" data-ed-table-id="ed-table-li-waste-inactive-landfills">Download CSV</button>
+			</div>
+		</div>
+		<div class="ed-map-data__scroll" tabindex="0" role="region" aria-label="Accessible Data Table: 136 Inactive Solid Waste Landfills on Long Island">
+			<table id="ed-table-li-waste-inactive-landfills" class="ed-map-data__table">
+				<thead><tr><th scope="col">Facility Name</th><th scope="col">Address</th><th scope="col">City / Town</th><th scope="col">County</th><th scope="col">NYSDEC Class</th><th scope="col">Operating Years</th></tr></thead>
+				<tbody>
+<tr><td>Bergen Grading</td><td>Flatlands Ave and Hemlock St (Crescent St)</td><td>Brooklyn</td><td>Kings</td><td>N/A</td><td>—</td></tr>
+<tr><td>Brooklyn Model City</td><td>Dekalb Avenue, Nostrand Avenue, Willoughby Avenue, Walworth Street</td><td>Brooklyn</td><td>Kings</td><td>N/A</td><td>—</td></tr>
+<tr><td>Calver Vaux Park</td><td>Cropsey Ave, 27th Ave, Shore pkwy, Bay 46th St.</td><td>Brooklyn</td><td>Kings</td><td>N/A</td><td>—</td></tr>
+<tr><td>Coney Island</td><td>Belt Parkway and Coney Island Creek</td><td>Brooklyn</td><td>Kings</td><td>N/A</td><td>—</td></tr>
+<tr><td>Coney Island Creek</td><td>Neptune Ave, W 23rd Street, West 19 Street and Coney Island Creek</td><td>Brooklyn</td><td>Kings</td><td>N/A</td><td>—</td></tr>
+<tr><td>East Flatbush /Paerdegat Ave</td><td>Troy Avenue, Glenwood Road and the Baywood branch of the Long Island Railroad</td><td>Brooklyn</td><td>Kings</td><td>N/A</td><td>—</td></tr>
+<tr><td>Flatlands &#8211; Gateway Center</td><td>Flatlands Ave, Fountain Ave, Shore Parkway and Hendrix Creek</td><td>Brooklyn</td><td>Kings</td><td>N/A</td><td>—</td></tr>
+<tr><td>Flatlands Ave and Louisiana Ave</td><td>Flatlands Ave, Louisiana Ave, Pennsylvania Ave &amp; Vandalia Ave</td><td>Brooklyn</td><td>Kings</td><td>N/A</td><td>—</td></tr>
+<tr><td>Fountain Avenue SLF</td><td>Fountain Ave and Shore Pkwy</td><td>Brooklyn</td><td>Kings</td><td>Class 4</td><td>—</td></tr>
+<tr><td>Madison St and Patchen Ave</td><td>Madison St, Patchen Ave, Monroe St, Ralph Ave</td><td>Brooklyn</td><td>Kings</td><td>N/A</td><td>—</td></tr>
+<tr><td>Marine Basin Co /Southwest Brooklyn MTS</td><td>Bay 41st St, Shore Parkway, 25th Avenue</td><td>Brooklyn</td><td>Kings</td><td>N/A</td><td>—</td></tr>
+<tr><td>Marine Park</td><td>Flatbush Avenue, Belt Pkwy, Gerriteen Ave, Avenue U</td><td>Brooklyn</td><td>Kings</td><td>N/A</td><td>—</td></tr>
+<tr><td>Owl&#8217;s Head Park</td><td>Shoreway Drive &amp; Hudson River</td><td>Brooklyn</td><td>Kings</td><td>N/A</td><td>—</td></tr>
+<tr><td>Paerdegat Basin North</td><td>Paerdegat Basin, Seaview Avenue, E 84st Street, Avenue K, Paerdegat Ave North, Flatlands Ave</td><td>Brooklyn</td><td>Kings</td><td>N/A</td><td>—</td></tr>
+<tr><td>Pennsylvania Ave Landfill</td><td>1750 Granville Payne Ave</td><td>Brooklyn</td><td>Kings</td><td>Class 4</td><td>—</td></tr>
+<tr><td>Raimo Salvage Yard</td><td>Anthony St and Varick Ave</td><td>Brooklyn</td><td>Kings</td><td>N/A</td><td>—</td></tr>
+<tr><td>Ralph Ave</td><td>Paerdegat Basin, Ave T, Vetreran&#8217;s Ave, E 66th Street, Ralph Ave, Ave K</td><td>Brooklyn</td><td>Kings</td><td>N/A</td><td>—</td></tr>
+<tr><td>Salem Fields</td><td>Salem Fields Cemetery</td><td>Brooklyn</td><td>Kings</td><td>N/A</td><td>—</td></tr>
+<tr><td>Saratoga Ave and Bergen Street</td><td>Saratoga Ave, Bergen St, Dean St and Thomas s Boyland St</td><td>Brooklyn</td><td>Kings</td><td>N/A</td><td>—</td></tr>
+<tr><td>Seaview Park (Carnarsie Park)</td><td>Fresh Creek, Seaview Ave, 102nd Street and Shore Parkway</td><td>Brooklyn</td><td>Kings</td><td>N/A</td><td>—</td></tr>
+<tr><td>Shore Parkway</td><td>Avenue X &amp; Avenue Y</td><td>Brooklyn</td><td>Kings</td><td>N/A</td><td>—</td></tr>
+<tr><td>Shore Parkway &#8211; Emmons Ave</td><td>Highway median between on ramps</td><td>Brooklyn</td><td>Kings</td><td>N/A</td><td>—</td></tr>
+<tr><td>South Shore Incinerator</td><td>Fountain Ave, Flatlands Ave, Sheridan Ave, Stanley Avenue, 79th Street, 157 Ave, Spring Creek</td><td>Brooklyn</td><td>Kings</td><td>N/A</td><td>—</td></tr>
+<tr><td>Strickland Ave</td><td>Strickland Avenue, East 60th Place, Mill Avenue,</td><td>Brooklyn</td><td>Kings</td><td>N/A</td><td>—</td></tr>
+<tr><td>U.S. Navy Yard</td><td>The Brooklyn Navy Yard Complex</td><td>Brooklyn</td><td>Kings</td><td>Class A, 2</td><td>—</td></tr>
+<tr><td>Cypress Hills</td><td>Cypress Hills Cemetery</td><td>Brooklyn &amp; Queens</td><td>Kings &amp; Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Warren Brothers/ Coes Neck</td><td>East of Coes Neck Road, South of Southern Parkway</td><td>Baldwin</td><td>Nassau</td><td>Class N</td><td>—</td></tr>
+<tr><td>Garden City Landfill</td><td>Cherry Valley Avenue</td><td>Garden City</td><td>Nassau</td><td>N/A</td><td>—</td></tr>
+<tr><td>Beechwood</td><td>22 Beechwood Court</td><td>Glen Cove</td><td>Nassau</td><td>N/A</td><td>—</td></tr>
+<tr><td>Garvies Point Landfill (Captain&#8217;s Cove Condominiums)</td><td>Garvies Point Road</td><td>Glen Cove</td><td>Nassau</td><td>Class 2</td><td>—</td></tr>
+<tr><td>AGO Associates</td><td>499 West John Street</td><td>Hicksville</td><td>Nassau</td><td>Class P</td><td>—</td></tr>
+<tr><td>Merrick Transfer Station (Merrick LF)</td><td>1600 Merrick Road</td><td>Merrick</td><td>Nassau</td><td>Class N</td><td>1950–1984</td></tr>
+<tr><td>Mineola C&amp;D</td><td>Westbury Avenue &amp; East 2nd Street</td><td>Mineola</td><td>Nassau</td><td>N/A</td><td>—</td></tr>
+<tr><td>Duffy Avenue</td><td>500 Duffy Avenue</td><td>New Cassell</td><td>Nassau</td><td>N/A</td><td>—</td></tr>
+<tr><td>Denton Ave LF</td><td>Denton Ave (Denton and Hillside Aves.)</td><td>New Hyde Park</td><td>Nassau</td><td>Class N</td><td>1953–1966</td></tr>
+<tr><td>Oceanside Landfill/Transfer Station</td><td>3737 Long Beach Road</td><td>Oceanside</td><td>Nassau</td><td>Class N</td><td>1958–1989</td></tr>
+<tr><td>Old Bethpage Landfill</td><td>Between Round Swamp Road and Winding Road</td><td>Old Bethpage</td><td>Nassau</td><td>Class 4</td><td>1958–1986</td></tr>
+<tr><td>Beacon Hill Landfill</td><td>West Shore Road</td><td>Port Washington</td><td>Nassau</td><td>N/A</td><td>—</td></tr>
+<tr><td>Port Washington Landfill &#8211; L5 (N. Hempstead LF)</td><td>802 West Shore Rd.</td><td>Port Washington</td><td>Nassau</td><td>Class 4</td><td>1974–1982</td></tr>
+<tr><td>Syosset Landfill</td><td>150 Miller Place</td><td>Syosset</td><td>Nassau</td><td>Class 4</td><td>1933–1975</td></tr>
+<tr><td>Uniondale Landfill</td><td>1121 Jerusalem Avenue</td><td>Uniondale</td><td>Nassau</td><td>Class N</td><td>—</td></tr>
+<tr><td>Roosevelt Raceway Landfill</td><td>Meadowbrook State Parkway &amp; Corporate Drive</td><td>Westbury</td><td>Nassau</td><td>N/A</td><td>—</td></tr>
+<tr><td>14th St and Broadway</td><td>Broadway, 13th St, 34th Ave, 21st Street</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>183rd Street and 147-04/16</td><td>149th Ave, 182nd St, 147th Ave, 183rd St</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Alley Pond Park</td><td>Alley Pond Park, Northern Blvd, 232nd St, 46th Ave, East Hampton Blvd</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Baisley Blvd /LIRR Block #12529</td><td>Long Island Rail Railroad, 129th Ave, St. Garrett St., Farmers Blvd</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Baisley Pond Park &#8211; South</td><td>150th St, Rockaway Blvd, Baisley Blvd South, North Conduit Ave</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Baisley Pond Park /157th St Playground</td><td>Barron St, Foch Blvd, 157th St, 116th Ave</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Byron Street</td><td>Bryon St. 145th Ave, 156th St, 146th Ave</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>College Point</td><td>31‐89 123rd St &amp; 31‐99 123rd St</td><td>Queens</td><td>Queens</td><td>Class 4</td><td>—</td></tr>
+<tr><td>Colonial Sand and Stone</td><td>31st Ave, 12rd St, Flushing Bay</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Edgemere</td><td>Beach 51st St</td><td>Queens</td><td>Queens</td><td>Class 4</td><td>—</td></tr>
+<tr><td>Elmhurst &#8211; 73rd Place and 51st Ave</td><td>73rd Place ,51st Ave, Main Line &amp; Port Washington Branch Long Island Railroad</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Far Rockaway</td><td>Beach 84, Beach 86 to Beach Channel Dr., Jamaica Bay</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Flushing</td><td>34th Ave, 114th St, 37th Ave, 112th St</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Forest Hills Little League</td><td>Alderton St., Fleet St., Thornton Place, Dartmouth St.</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Fort Tilden /Jacob Riis Park</td><td>Beach 169th St, Fort Tilden &amp; Atlantic Ocean</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Garage 63</td><td>75-05 Winchester Blvd, Ramp of Grand Central, Cross Island Parkway, West Bound Grand Central</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Henry Ave Landfill</td><td>71st St, 51st Ave, 72nd St, Long Island Railroad</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Hook Creek</td><td>Hook Creek Blvd, 145th Ave, Nassau County Line, 147th Drive</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Hungry Harbor Road /Edgemere</td><td>Hook Creek Blvd, 262nd Place, Hungry Harbor Road, Nassau County Line,</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Idlewild Construction Waste Landfill</td><td>Rockaway Blvd, adjacent to the JFK Logistics Center</td><td>Queens</td><td>Queens</td><td>Class 3</td><td>—</td></tr>
+<tr><td>Kissena Park</td><td>Booth Memorial Ave, Underhill Ave, Fresh Meadow Ln, Rose Ave, and Kissena Blvd</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>LaGuardia Airport</td><td>LaGuardia Airport, 81th Street, Grand Central Parkway</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Maspeth Creek</td><td>Maspeth Avenue &amp; 48th Street</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>North Shore MTS</td><td>122nd St, 30th Ave, 31th Ave</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Norton Basin /Mott Basin</td><td>Bayswater Park, Norton Natural Resources Aera, Norton Drive Bayswater Point State Park, Motts Basin</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Padavan-Preller Ball Fields</td><td>236-02 Hillside Avenue</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Powell&#8217;s Cove Park</td><td>11th Ave, 130th St, Flushing Bay, 138th Place</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Rockaway Blvd and Southern Parkway</td><td>Rockaway Blvd and Southern Parkway</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Seagirt Blvd</td><td>Sergirt Blvd, Beach 25th St, Seagirt Ave</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Spring Creek</td><td>Cross Bay Blvd, 165th Ave, 83rd St, 161st Ave, 78th St, Shore Parkway, Jamaica Bay</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Springfield Blvd</td><td>Springfield Lane, Rockawy Blvd, James Brown Place, 149th Ave,</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>St. Michael&#8217;s Cemetery</td><td>St. Michael&#8217;s Cemetery</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>West 19th Road Landfill</td><td>Cross Bay Blvd, West 19th Road, Jamaica Bay</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Whitestone / 20th Ave</td><td>Bounded by 20th Avenue, 132nd St, 15th Ave, 137th Street</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Whitestone /Flushing Airport</td><td>20th Avenue, Whitestone Parkway, Linden Street</td><td>Queens</td><td>Queens</td><td>N/A</td><td>—</td></tr>
+<tr><td>Hubbard Enterprises (Hubbard-Wilson Landfill)</td><td>1612 5th Avenue (1612 North 5th Avenue)</td><td>Bay Shore</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>Denver Ave LF</td><td>Sunrise Highway &amp; Denver Ave.</td><td>Bay Shore, Islip</td><td>Suffolk</td><td>N/A</td><td>—</td></tr>
+<tr><td>Tojaelco</td><td>516 Pineaire Drive</td><td>Bayshore</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>Garofalo Landfill</td><td>926 Crooked Hill Rd</td><td>Brentwood</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>Roberto Clemente (Timberline) Park</td><td>10 Noble Street</td><td>Brentwood</td><td>Suffolk</td><td>N/A</td><td>—</td></tr>
+<tr><td>Brookhaven Waste Management Facility (Cells 1-3-1993) (Cell 4-1997)</td><td>350 Horseblock Road</td><td>Brookhaven (Yaphank)</td><td>Suffolk</td><td>Class N</td><td>1973–?</td></tr>
+<tr><td>Calverton Demolition Debris Site</td><td>395 Nugent Drive</td><td>Calverton</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>Central Montana Corp.</td><td>640 Moriches-Middle Island Rd</td><td>Center Moriches</td><td>Suffolk</td><td>N/A</td><td>—</td></tr>
+<tr><td>Expressway Aggregates, Inc.</td><td>Crooked Hill Road and LIE North Service Road (348 Crooked Hill Road)</td><td>Commack</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>Brookhaven Aggregates</td><td>Whiskey Rd. (Box 419 Whiskey Road)</td><td>Coram</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>Pine Road Ecol. (Pine Road Ecology Site)</td><td>Pine Road</td><td>Coram, Brookhaven</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>Southold Town Transfer Station (Southold Cuchogue LF) (Southold Landfill)</td><td>6155 Cox Lane (North Road)</td><td>Cutchogue (Southold)</td><td>Suffolk</td><td>Class N</td><td>?–1990</td></tr>
+<tr><td>Gerald Wright LF</td><td>413 Brook Avenue</td><td>Deer Park, Town of Babylon</td><td>Suffolk</td><td>N/A</td><td>—</td></tr>
+<tr><td>Morabito / VID Industries</td><td>Brookhaven Road (Beaver Dam Road) /20 Arthur Ave</td><td>E Patchoque/ Bellport</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>Fairchild Republic Old Recharge Basin Site (Robert Johnson Property)</td><td>Route 110 (Broad Hollow Rd.) and Conklin Street</td><td>East Farmingdale</td><td>Suffolk</td><td>Class 2</td><td>—</td></tr>
+<tr><td>Suffolk Airport C &amp; D Site</td><td>S Perimeter Road at the SE corner of Gabreski Airport</td><td>East Farmingdale</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>Bullpath Demolition SLF</td><td>159 Pantigo Road (Bull Path)</td><td>East Hampton</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>East Hampton Springs-Fireplace Road Landfill</td><td>260 Springs Fireplace Road</td><td>East Hampton</td><td>Suffolk</td><td>Class C</td><td>?–1990</td></tr>
+<tr><td>East Northport Landfill</td><td>101 Town Line Rd</td><td>East Northport (Huntington)</td><td>Suffolk</td><td>Class 4</td><td>1935–1989</td></tr>
+<tr><td>Suffolk Materials Mining C&amp;D</td><td>70 Comsewogue Rd.</td><td>East Setauket</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>Eastport Landfill</td><td>Bounded by the POW/MIA Memorial Hwy 27 on the north</td><td>Eastport (Southhampton)</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>Metro Plaza</td><td>100 Willow Street</td><td>Farmingdale</td><td>Suffolk</td><td>N/A</td><td>—</td></tr>
+<tr><td>Fishers Island Landfill (Fishers Island Refuse Dist.)</td><td>Pickett Avenue</td><td>Fishers Island</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>Hampton Bays Transfer Station (Landfill Site)</td><td>30 Jackson Avenue</td><td>Hampton Bays (Southhampton)</td><td>Suffolk</td><td>Class N</td><td>1930–1970</td></tr>
+<tr><td>Watch Hill Sand &amp; Gravel</td><td>400 Prime Place</td><td>Happauge</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>Blydenburgh Road Landfill Complex</td><td>440 Blydenburgh Road</td><td>Hauppauge</td><td>Suffolk</td><td>Class 4</td><td>?–1990</td></tr>
+<tr><td>Lincoln Avenue/Sayville Landfill</td><td>1155 Lincoln Avenue</td><td>Holbrook (Islip)</td><td>Suffolk</td><td>Class N</td><td>1960–1988</td></tr>
+<tr><td>Holtsville Ecology Center (Holtsville Landfill)</td><td>Buckley Rd. (Buckley and Blue Point Roads)</td><td>Holtsville</td><td>Suffolk</td><td>Class N</td><td>1968–1974</td></tr>
+<tr><td>A &amp; G Materials</td><td>168 Townline Road</td><td>Kings Park</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>Kings Park Psychiatric Center</td><td>Old Dock Road</td><td>Kings Park</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>Old SmithTown Landfill</td><td>400 Old Northport Rd</td><td>Kings Park</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>R. Schleider Contracting Corp. (Site A) (R. Schleider C &amp; D Site)</td><td>135 Old Northport Road</td><td>Kings Park</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>S. P. Materials</td><td>170 Townline Road</td><td>Kings Park</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>Smithtown Kings Park Facility</td><td>300 Old Northport Road</td><td>Kings Park</td><td>Suffolk</td><td>N/A</td><td>1979–1990</td></tr>
+<tr><td>Smithtown Municipal Services Facility (SmithTown LF, Cells 1-5) (SmithTown Sanitary Landfill)</td><td>85 Old Northport Rd</td><td>Kings Park</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>Star Sand &amp; Gravel Corp.</td><td>Lawrence Road</td><td>Kings Park</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>Steck &amp; Philbin Landfill (Steck &amp; Philbin Development Co.)</td><td>Old Northport Road</td><td>Kings Park</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>Manorville Landfill</td><td>Papermill Rd. (Paper Mill Road)</td><td>Manorville</td><td>Suffolk</td><td>Class N</td><td>1950–1974</td></tr>
+<tr><td>Cocoran Landfill</td><td>1513 N Ocean Avenue, Medford</td><td>Medford</td><td>Suffolk</td><td>N/A</td><td>—</td></tr>
+<tr><td>110 Sand</td><td>136 Bethpage-Spagnoli Rd</td><td>Melville</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>Montauk Landfill</td><td>365 Montauk Highway</td><td>Montauk</td><td>Suffolk</td><td>Class N</td><td>?–1990</td></tr>
+<tr><td>North Sea Landfill</td><td>Majors Path</td><td>North Sea Southhampton</td><td>Suffolk</td><td>Class 4</td><td>—</td></tr>
+<tr><td>Heins LF</td><td>2 Rod Road (just south of 34 Jamaica Avenue)</td><td>Port Jefferson</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>Joseph Menafra Man. (L &amp; C Concrete Corp)</td><td>66 South Country Road</td><td>Quiogue</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>Quiogue SLF (Old Quogue Landfill)</td><td>South Country Road</td><td>Quiogue</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>Charles Cardo &amp; Son; Inc.</td><td>38 Old Country Road</td><td>Quogue</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>Damascus Road SLF</td><td>Damascus Road, East Quogue</td><td>Quogue</td><td>Suffolk</td><td>N/A</td><td>—</td></tr>
+<tr><td>Riverhead Landfill</td><td>Youngs Avenue</td><td>Riverhead</td><td>Suffolk</td><td>Class N</td><td>?–1990</td></tr>
+<tr><td>Sag Harbor Transfer Station (Sag Harbor Landfill)</td><td>1404 Bridge Hampton- Sag Harbor Turnpike</td><td>Sag Harbor (Southhampton)</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>SmithTown Montclair North &#8211; Highway Facility (South Montclair Avenue Landfill)</td><td>Montclair Ave (South Montclair Avenue)</td><td>Saint James (SmithTown)</td><td>Suffolk</td><td>Class N</td><td>?–1973</td></tr>
+<tr><td>Shelter Island Recycling Transfer Station (Shelter Island LF)</td><td>34 Menantic Road (Bowditch Road)</td><td>Shelter Island</td><td>Suffolk</td><td>Class N</td><td>1950–1990</td></tr>
+<tr><td>Defense Hill Road Landfill</td><td>End of Defense Hill Road</td><td>Shoreham</td><td>Suffolk</td><td>N/A</td><td>—</td></tr>
+<tr><td>SmithTown Highway Yard &#8211; Nesconset (Middle Country Road SLF)</td><td>758 SmithTown Bypass</td><td>SmithTown</td><td>Suffolk</td><td>N/A</td><td>—</td></tr>
+<tr><td>Old North Sea Landfill</td><td>1205 Majors Path and Straight Path</td><td>Southampton</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+<tr><td>Brookhaven Natl Lab SLF</td><td>BLDG #460 (William Floyd Parkway)</td><td>Upton</td><td>Suffolk</td><td>Class 2</td><td>—</td></tr>
+<tr><td>Babylon SLF</td><td>Edison &amp; Gleam Streets (Gleam Street)</td><td>West Babylon</td><td>Suffolk</td><td>Class 2</td><td>1947–1989</td></tr>
+<tr><td>Sonia Road Landfill</td><td>Sonia Road</td><td>West Brentwood</td><td>Suffolk</td><td>Class 4</td><td>?–1974</td></tr>
+<tr><td>Central Suffolk Paving</td><td>100 Rogers Avenue</td><td>West Hampton Beach</td><td>Suffolk</td><td>Class N</td><td>?–1985</td></tr>
+<tr><td>Westhampton Transfer Station (Westhampton Landfill)</td><td>66 Old Country Road</td><td>Westhampton</td><td>Suffolk</td><td>Class N</td><td>—</td></tr>
+				</tbody>
+			</table>
+		</div>
+	</div>
+</details>
+<!-- ed-arcgis-data-end -->
+
 </div>
 
 				<div class="ed-flow-footer-wrap">
@@ -398,9 +619,9 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 	<div class="wp-block-group ed-footer-bottom-band is-layout-flow wp-block-group-is-layout-flow">
 		
 		<div class="wp-block-group ed-footer-bottom is-layout-flow wp-block-group-is-layout-flow">
-			<nav class="wp-block-navigation is-layout-flex wp-block-navigation-is-layout-flex" aria-label="Footer Navigation"><ul class="wp-block-navigation__container wp-block-navigation"><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="../about/"><span class="wp-block-navigation-item__label">About</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="../stories-by-place/"><span class="wp-block-navigation-item__label">Stories by Place</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="../by-type-of-danger/"><span class="wp-block-navigation-item__label">By Type of Danger</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="../by-method/"><span class="wp-block-navigation-item__label">By Method</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="../other-disciplinary-perspective-2/"><span class="wp-block-navigation-item__label">Concepts &amp; Literature</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="../teaching-and-research-tools/"><span class="wp-block-navigation-item__label">Teaching &amp; Research Tools</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="../site-map/"><span class="wp-block-navigation-item__label">Site Map</span></a></li></ul></nav>
+			<nav class="wp-block-navigation is-layout-flex wp-block-navigation-is-layout-flex" aria-label="Footer Navigation"><ul class="wp-block-navigation__container wp-block-navigation"><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="../about/"><span class="wp-block-navigation-item__label">About</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="../stories-by-place/"><span class="wp-block-navigation-item__label">Stories by Place</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="../by-type-of-danger/"><span class="wp-block-navigation-item__label">By Type of Danger</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="../by-method/"><span class="wp-block-navigation-item__label">By Method</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="../other-disciplinary-perspective-2/"><span class="wp-block-navigation-item__label">Concepts &amp; Literature</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="../teaching-and-research-tools/"><span class="wp-block-navigation-item__label">Teaching &amp; Research Tools</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="../site-map/"><span class="wp-block-navigation-item__label">Site Map</span></a></li><li class="wp-block-navigation-item wp-block-navigation-link"><a class="wp-block-navigation-item__content"  href="../accessibility/"><span class="wp-block-navigation-item__label">Accessibility</span></a></li></ul></nav>
 			
-			<p class="ed-footer-credit wp-block-paragraph">Stories of Environmental and Climate Justice · Stony Brook University</p>
+			<p class="ed-footer-credit wp-block-paragraph">Stories of Environmental and Climate Justice · Stony Brook University · <a href="https://www.stonybrook.edu/reportit/" target="_blank" rel="noopener noreferrer">Report an Accessibility Barrier<span class="screen-reader-text"> (opens in a new tab)</span></a></p>
 			
 		</div>
 		
@@ -411,7 +632,7 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 </footer>
 </div>
 <script data-wp-router-options="{&quot;loadOnClientNavigation&quot;:true}" fetchpriority="low" id="@wordpress/block-library/navigation/view-js-module" src="../wp-includes/js/dist/script-modules/block-library/navigation/view.min.js?ver=5381c0a3642be76565c7" type="module"></script>
-<script data-wp-strategy="defer" defer id="envirodangers-2027-theme-js" src="../wp-content/themes/envirodangers-2027/assets/js/theme.js?ver=1.4.3"></script>
+<script data-wp-strategy="defer" defer id="envirodangers-2027-theme-js" src="../wp-content/themes/envirodangers-2027/assets/js/theme.js?ver=1.4.4"></script>
 <script id="wp-emoji-settings" type="application/json">
 {"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"../wp-includes/js/wp-emoji-release.min.js?ver=7.2"}}
 </script>

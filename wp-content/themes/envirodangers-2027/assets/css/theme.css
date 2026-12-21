@@ -3425,6 +3425,206 @@ a.ed-series-pill:hover {
 	}
 }
 
+/* Accessible Map Companion Data Tables & CSV Export (ADA Title II EEAAP) */
+.ed-map-data {
+	margin: 1.25rem 0 1.75rem;
+	background: #ffffff;
+	border: 1px solid #cbd5e1;
+	border-left: 4px solid var(--ed-navy);
+	border-radius: 8px;
+	overflow: hidden;
+	box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.ed-map-data__summary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.9rem 1.15rem;
+	background: #f8fafc;
+	color: var(--ed-navy);
+	font-weight: 700;
+	font-size: 0.98rem;
+	cursor: pointer;
+	list-style: none;
+}
+
+.ed-map-data__summary::-webkit-details-marker {
+	display: none;
+}
+
+.ed-map-data__summary::after {
+	content: "+ Show table";
+	flex: 0 0 auto;
+	font-size: 0.82rem;
+	font-weight: 700;
+	color: var(--ed-crimson);
+	background: #ffffff;
+	border: 1px solid #cbd5e1;
+	border-radius: 999px;
+	padding: 0.2rem 0.65rem;
+}
+
+.ed-map-data[open] > .ed-map-data__summary {
+	border-bottom: 1px solid #e2e8f0;
+}
+
+.ed-map-data[open] > .ed-map-data__summary::after {
+	content: "− Hide table";
+}
+
+.ed-map-data__summary:focus-visible {
+	outline: 3px solid var(--ed-crimson);
+	outline-offset: -3px;
+}
+
+.ed-map-data__inner {
+	padding: 1rem 1.15rem 1.2rem;
+}
+
+.ed-map-data__note {
+	margin: 0 0 0.85rem;
+	font-size: 0.93rem;
+	color: #334155;
+	line-height: 1.55;
+}
+
+.ed-map-data__toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.65rem;
+	margin-bottom: 0.85rem;
+}
+
+.ed-map-data__filter-wrap {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	flex: 1 1 240px;
+}
+
+.ed-map-data__filter-wrap label {
+	font-size: 0.86rem;
+	font-weight: 700;
+	color: var(--ed-navy);
+	white-space: nowrap;
+}
+
+.ed-map-data__filter {
+	width: 100%;
+	max-width: 300px;
+	padding: 0.42rem 0.65rem;
+	border: 1px solid #94a3b8;
+	border-radius: 6px;
+	font-size: 0.9rem;
+	color: var(--ed-ink);
+	background: #ffffff;
+}
+
+.ed-map-data__actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.65rem;
+}
+
+.ed-map-data__count {
+	font-size: 0.84rem;
+	font-weight: 600;
+	color: #334155;
+}
+
+.ed-map-data__scroll {
+	overflow-x: auto;
+	max-height: 440px;
+	overflow-y: auto;
+	border: 1px solid #cbd5e1;
+	border-radius: 6px;
+}
+
+.ed-map-data__scroll:focus-visible {
+	outline: 3px solid var(--ed-crimson);
+	outline-offset: 2px;
+}
+
+.ed-map-data__table {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.86rem;
+	line-height: 1.45;
+	margin: 0;
+}
+
+.ed-map-data__table thead th {
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	background: var(--ed-navy);
+	color: #ffffff;
+	text-align: left;
+	font-weight: 700;
+	padding: 0.55rem 0.65rem;
+	border-bottom: 2px solid #0b1f33;
+	white-space: normal;
+}
+
+.ed-map-data__table tbody td {
+	padding: 0.52rem 0.7rem;
+	border-bottom: 1px solid #e2e8f0;
+	color: #1e293b;
+	vertical-align: top;
+}
+
+.ed-map-data__table tbody tr:nth-child(even) td {
+	background: #f8fafc;
+}
+
+.ed-map-data__table tbody tr[hidden] {
+	display: none;
+}
+
+.ed-map-data__num {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.ed-map-takeaways {
+	margin: 1rem 0 1.25rem;
+	padding: 1rem 1.2rem;
+	background: #f8fafc;
+	border: 1px solid #cbd5e1;
+	border-left: 4px solid #0b63a8;
+	border-radius: 8px;
+}
+
+.ed-map-takeaways h3 {
+	margin: 0 0 0.5rem;
+	font-size: 1.02rem;
+	color: var(--ed-navy);
+}
+
+.ed-map-takeaways ul {
+	margin: 0;
+	padding-left: 1.25rem;
+}
+
+.ed-map-takeaways li {
+	margin-bottom: 0.35rem;
+	color: #1e293b;
+	font-size: 0.94rem;
+}
+
+@media (max-width: 640px) {
+	.ed-map-data__summary {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
+
 /* WCAG 2.1 SC 1.4.10 Reflow: prevent long URLs/DOIs from causing horizontal overflow at 320px */
 .wp-block-post-content p,
 .wp-block-post-content li,

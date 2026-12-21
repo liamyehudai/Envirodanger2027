@@ -584,7 +584,66 @@
 		});
 	}
 
-	// 7. Accessible "Back to Top" button on long pages
+	// 7. Accessible Map Companion Data Tables — live filter & client-side RFC-4180 CSV export
+	document.addEventListener('input', function (e) {
+		const input = e.target.closest('[data-ed-table-filter]');
+		if (!input) return;
+		const tableId = input.getAttribute('data-ed-table-filter');
+		const table = tableId ? document.getElementById(tableId) : null;
+		if (!table) return;
+		const q = input.value.trim().toLowerCase();
+		const rows = Array.from(table.querySelectorAll('tbody tr'));
+		let visible = 0;
+		rows.forEach(function (tr) {
+			const match = !q || tr.textContent.toLowerCase().includes(q);
+			tr.hidden = !match;
+			if (match) visible++;
+		});
+		const countEl = document.querySelector('[data-ed-table-count="' + tableId + '"]');
+		if (countEl) {
+			countEl.textContent = 'Showing ' + visible + ' of ' + rows.length + ' records';
+		}
+	});
+
+	document.addEventListener('click', function (e) {
+		const btn = e.target.closest('[data-ed-table-csv]');
+		if (!btn) return;
+		const tableId = btn.getAttribute('data-ed-table-id');
+		const filename = btn.getAttribute('data-ed-table-csv') || 'map-data.csv';
+		const table = tableId ? document.getElementById(tableId) : null;
+		if (!table) return;
+
+		const escCsv = function (val) {
+			const s = String(val || '').replace(/\s+/g, ' ').trim();
+			return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+		};
+		const lines = [];
+		const headers = Array.from(table.querySelectorAll('thead th')).map(function (th) {
+			return escCsv(th.textContent);
+		});
+		if (headers.length) lines.push(headers.join(','));
+		Array.from(table.querySelectorAll('tbody tr')).forEach(function (tr) {
+			if (tr.hidden) return;
+			const cells = Array.from(tr.querySelectorAll('td')).map(function (td) {
+				return escCsv(td.textContent);
+			});
+			lines.push(cells.join(','));
+		});
+
+		const blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/csv;charset=utf-8;' });
+		const url = URL.createObjectURL(blob);
+		const a = document.createElement('a');
+		a.href = url;
+		a.download = filename;
+		document.body.appendChild(a);
+		a.click();
+		document.body.removeChild(a);
+		setTimeout(function () {
+			URL.revokeObjectURL(url);
+		}, 1500);
+	});
+
+	// 8. Accessible "Back to Top" button on long pages
 	if (document.documentElement.scrollHeight > 1900) {
 		const topBtn = document.createElement('button');
 		topBtn.type = 'button';

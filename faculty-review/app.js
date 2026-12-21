@@ -25,6 +25,56 @@
 		// PRIORITY 1 — CRITICAL (RED)
 		// ═══════════════════════════════════════════════════════════════════════
 		{
+			id: 'p1-storymaps-alt-text-and-dup',
+			priority: 'p1',
+			category: 'Broken Maps & Links',
+			owner: 'Faculty / Author',
+			report: 'ADA Title II & ArcGIS Audit',
+			title: 'Port Arthur ArcGIS StoryMaps: Add Media Alt Text in Esri & Fix Duplicate "(Copy) (Copy)" Embed on Assignment 1',
+			summary: 'Port Arthur’s embedded ArcGIS StoryMaps (owned by Stony Brook ArcGIS account 100307566_StonyBrook) need an in-Esri alt-text/contrast pass for ADA Title II, and Assignment 1 currently embeds a duplicate draft copy.',
+			pages: [
+				'/beamont-port-arthur-texas-and-the-petrochemical-industry/',
+				'/oils-history-and-impacts-in-port-arthur/',
+				'/environmental-and-climate-inequality-in-a-petrochemical-city-port-arthur-texas/',
+				'/part-1-jim-crow-roots-of-port-arthurs-environmental-inequalities/',
+				'/storymaps/'
+			],
+			details: [
+				'Because ArcGIS StoryMaps are narrative essays with photographs and maps, blind/screen-reader users can read them smoothly once media Alternative Text is added inside the StoryMaps builder (storymaps.arcgis.com).',
+				'Action inside Stony Brook ArcGIS Online (100307566_StonyBrook): open the 5-chapter Port Arthur collection (1504468681ff4b71b1e24dfaa4cc6604) plus standalone stories 51d71e20... ("Accumulating Impacts up to 1960s") and b408e12d... ("Air Pollution"); add alt text to every photo, express map, and embedded map; run the StoryMaps Theme Contrast Checker; verify captions on embedded media.',
+				'Duplicate draft spotted on Assignment 1 (/part-1-jim-crow-roots-of-port-arthurs-environmental-inequalities/): Embed #2 points to c4ec26532b4d4359a532f2eec4498de4, titled "(Copy) (Copy) Accumulating Impacts up to 1960s" in ArcGIS Online — confirm whether to remove it or replace it with the intended chapter.',
+				'WordPress-side wrapper titles, plain-language chapter summaries, and full-screen links are already completed in the repo (see docs/arcgis-ada-eeaap.md).'
+			],
+			recommendedAction: 'Log into Stony Brook ArcGIS StoryMaps (100307566_StonyBrook) to add alt text across the Port Arthur chapters, and tell Liam whether to remove or replace the duplicate "(Copy) (Copy)" embed on Assignment 1.'
+		},
+		{
+			id: 'p2-arcgis-summaries-and-eeaap-review',
+			priority: 'p2',
+			category: 'Broken Maps & Links',
+			owner: 'Faculty + Web',
+			report: 'ADA Title II & ArcGIS Audit',
+			title: 'ArcGIS Maps ADA Title II Review: Confirm Plain-Language Summaries, Data Tables & Accessibility Contact Email',
+			summary: 'All 48 embedded ArcGIS maps now have distinct real titles & spatial takeaways, live-pulled accessible HTML tables + CSV downloads on the 4 point-map pages, a new /accessibility/ page, and an EEAAP doc (docs/arcgis-ada-eeaap.md) — ready for faculty accuracy check.',
+			pages: [
+				'/accessibility/',
+				'/cancelled-environmental-justice-grants-epa-region-2/',
+				'/landfills-on-long-island-active-and-inactive/',
+				'/long-island-waste-disposal-facilities/',
+				'/where-has-pfas-contamination-been-found/',
+				'/mapping-sandys-inequalities/flooding-by-median-income/',
+				'/mapping-sandys-inequalities/race-ethnicity-and-flooding/',
+				'/mapping-sandys-inequalities/median-income-versus-damaged-housing/'
+			],
+			details: [
+				'Already completed in WordPress: replaced all 46 generic "ArcGIS Interactive Map (2)/(3)" placeholders across 19 pages with distinct titles and plain-language spatial takeaways.',
+				'Already completed in WordPress: pulled live Stony Brook ArcGIS Feature Layers to add collapsible, filterable WCAG 2.1 AA data tables + 1-click CSV downloads on Cancelled EPA Region 2 Grants (34 grants), Long Island Landfills (4 active + 76 inactive), Long Island Waste Disposal Facilities (4 incinerators + 4 active + 136 inactive — previously only 4 words!), and Brookhaven PFOA Plume.',
+				'Faculty review needed #1: skim the newly added plain-language map summaries on /long-island-waste-disposal-facilities/, the 3 Sandy chapters, and the 6 Long Island paired-community pages to ensure phrasing matches Prof. Sellers’s scholarship.',
+				'Faculty review needed #2: /accessibility/ currently lists Stony Brook OEA (digital_accessibility@stonybrook.edu & ReportIt Barrier Form) — confirm whether to add a dedicated History/project contact email for alternate-format GIS data requests.',
+				'Web / IT handoff: share docs/arcgis-ada-eeaap.md (Equally Effective Alternate Access Plan + full 48-embed inventory) with Rich and Stony Brook OEA Digital Accessibility.'
+			],
+			recommendedAction: 'Review the new map summaries for scholarly accuracy, confirm whether to add a faculty/department email on /accessibility/, and file docs/arcgis-ada-eeaap.md with Stony Brook OEA.'
+		},
+		{
 			id: 'p1-pfas-carto-and-201',
 			priority: 'p2',
 			category: 'Broken Maps & Links',
@@ -393,15 +443,15 @@
 			category: 'Media & Archive',
 			owner: 'Liam (Web / TLT)',
 			report: 'Stony Brook CAS Setup Guide',
-			title: 'Liam To-Do: Activate Stony Brook CAS (NetID) Admin Login on Server Cutover',
-			summary: 'Plug-and-play Stony Brook CAS plugin (stonybrook-cas-auth) is installed in standby mode and tested against sso.cc.stonybrook.edu; activate it when migrating to the production Stony Brook server.',
+			title: 'Liam To-Do: Complete Stony Brook CAS (WordPress Authorizer) Server Cutover',
+			summary: 'Official WordPress.org Authorizer plugin (v3.17.4) is installed and pre-configured for Stony Brook CAS (sso.cc.stonybrook.edu) per DoIT guidance; complete service registration and approve faculty/student emails on production cutover.',
 			pages: ['/'],
 			details: [
-				'Plugin package ready at dist/stonybrook-cas-auth.zip, sample wp-config block at web/wp-config-sbu-cas.sample.php, and full checklist at docs/stonybrook-cas-setup.md.',
-				'Public front-end visitors remain 100% open; only wp-admin / wp-login.php require NetID authentication once SBU_CAS_ENABLED is set to true.',
+				'Uses unmodified WordPress.org Authorizer (zero custom auth plugin to maintain), with reproducible WP-CLI preset at scripts/configure-authorizer-sbu.php and DoIT handoff checklist at docs/stonybrook-cas-setup.md.',
+				'Public front-end visitors remain 100% open (access_who_can_view = everyone); only Approved Users can log into wp-admin.',
 				'Also tracked in reports/liam-todo.md.'
 			],
-			recommendedAction: 'Submit DoIT IAM ticket to register the production HTTPS wp-login.php callback URL, pre-create NetID WordPress editor/admin accounts, and flip SBU_CAS_ENABLED to true.'
+			recommendedAction: 'Register the production HTTPS Authorizer Service URL (/wp-login.php?external=cas&id=1) with Stony Brook DoIT IAM, add approved faculty/student @stonybrook.edu emails under Settings → Authorizer → Access Lists, test NetID sign-in, and enable Hide WordPress Logins.'
 		},
 		{
 			id: 'p3-private-google-sheets',
