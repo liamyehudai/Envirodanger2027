@@ -349,7 +349,101 @@
 		}
 	}
 
-	// 5. Accessible "Back to Top" button on long pages
+	// 5. Progressive Interactive Chart Deck (e.g., Sandy Town Flooding Switcher + Compare All)
+	document.querySelectorAll('.ed-chart-deck').forEach(function (deck, deckIdx) {
+		const itemsWrap = deck.querySelector('.ed-chart-deck__items');
+		const items = itemsWrap ? Array.from(itemsWrap.querySelectorAll(':scope > .ed-chart-deck__item')) : [];
+		if (items.length < 2) return;
+
+		const toolbar = document.createElement('div');
+		toolbar.className = 'ed-chart-deck__toolbar';
+		toolbar.setAttribute('role', 'region');
+		toolbar.setAttribute('aria-label', 'Select a community graph to display');
+
+		const tabsWrap = document.createElement('div');
+		tabsWrap.className = 'ed-chart-deck__tabs';
+		tabsWrap.setAttribute('role', 'group');
+		tabsWrap.setAttribute('aria-label', 'Community flooding graphs');
+
+		const live = document.createElement('div');
+		live.className = 'screen-reader-text';
+		live.setAttribute('aria-live', 'polite');
+		live.id = 'ed-chart-deck-live-' + deckIdx;
+
+		const buttons = [];
+
+		const triggerChartResize = function () {
+			window.requestAnimationFrame(function () {
+				window.dispatchEvent(new Event('resize'));
+			});
+		};
+
+		const showSingle = function (targetIdx, announceChange) {
+			deck.classList.remove('is-grid-all');
+			items.forEach(function (item, i) {
+				item.hidden = i !== targetIdx;
+			});
+			buttons.forEach(function (btn, i) {
+				btn.setAttribute('aria-pressed', i === targetIdx ? 'true' : 'false');
+			});
+			allBtn.setAttribute('aria-pressed', 'false');
+			if (announceChange) {
+				live.textContent = 'Showing flooding graph for ' + buttons[targetIdx].textContent + '.';
+			}
+			triggerChartResize();
+		};
+
+		const showAll = function () {
+			deck.classList.add('is-grid-all');
+			items.forEach(function (item) {
+				item.hidden = false;
+			});
+			buttons.forEach(function (btn) {
+				btn.setAttribute('aria-pressed', 'false');
+			});
+			allBtn.setAttribute('aria-pressed', 'true');
+			live.textContent = 'Showing all ' + items.length + ' community flooding graphs side by side.';
+			triggerChartResize();
+		};
+
+		items.forEach(function (item, idx) {
+			const explicitLabel = item.getAttribute('data-deck-label');
+			const titleEl = item.querySelector('.ed-chart__title');
+			const rawTitle = titleEl ? (titleEl.textContent || '').trim() : 'Graph ' + (idx + 1);
+			const shortLabel = explicitLabel || rawTitle.split('—')[0].trim() || rawTitle;
+
+			const btn = document.createElement('button');
+			btn.type = 'button';
+			btn.className = 'ed-chart-deck__btn';
+			btn.textContent = shortLabel;
+			btn.setAttribute('aria-pressed', idx === 0 ? 'true' : 'false');
+			btn.addEventListener('click', function () {
+				showSingle(idx, true);
+			});
+			buttons.push(btn);
+			tabsWrap.appendChild(btn);
+		});
+
+		const allBtn = document.createElement('button');
+		allBtn.type = 'button';
+		allBtn.className = 'ed-chart-deck__btn ed-chart-deck__btn--all';
+		allBtn.textContent = 'Compare All (' + items.length + ')';
+		allBtn.setAttribute('aria-pressed', 'false');
+		allBtn.addEventListener('click', showAll);
+
+		toolbar.appendChild(tabsWrap);
+		toolbar.appendChild(allBtn);
+		toolbar.appendChild(live);
+
+		deck.insertBefore(toolbar, itemsWrap);
+
+		// Wait one frame after initial Chart.js paint so canvases have real dimensions, then focus first town
+		window.requestAnimationFrame(function () {
+			showSingle(0, false);
+		});
+	});
+
+	// 6. Accessible "Back to Top" button on long pages
 	if (document.documentElement.scrollHeight > 1900) {
 		const topBtn = document.createElement('button');
 		topBtn.type = 'button';
