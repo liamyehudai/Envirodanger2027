@@ -443,7 +443,55 @@
 		});
 	});
 
-	// 6. Accessible "Back to Top" button on long pages
+	// 6. Witness Seminar Chapter Index Quick-Jump Buttons (seeks player + scrolls transcript to chapter)
+	const chapterBtns = Array.from(document.querySelectorAll('[data-ed-seminar-jump]'));
+	if (chapterBtns.length > 0) {
+		chapterBtns.forEach(function (btn) {
+			btn.addEventListener('click', function () {
+				const targetSec = parseInt(btn.getAttribute('data-ed-seminar-jump') || '0', 10) || 0;
+				const seminar = document.querySelector('.ed-seminar');
+				if (!seminar) return;
+
+				// Clear any active transcript search filter so the target chapter is visible
+				const searchInput = seminar.querySelector('[data-ed-seminar-search]');
+				if (searchInput && searchInput.value) {
+					searchInput.value = '';
+					searchInput.dispatchEvent(new Event('input', { bubbles: true }));
+				}
+
+				// Highlight active chapter pill
+				chapterBtns.forEach(function (b) {
+					b.classList.toggle('is-active', b === btn);
+					b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+				});
+
+				// Find first seek button at or right after targetSec
+				const seekBtns = Array.from(seminar.querySelectorAll('[data-ed-seek]'));
+				let matchBtn = seekBtns.find(function (sb) {
+					return (parseInt(sb.getAttribute('data-ed-seek') || '0', 10) || 0) >= targetSec;
+				});
+				if (!matchBtn && seekBtns.length > 0) {
+					matchBtn = seekBtns[seekBtns.length - 1];
+				}
+				if (matchBtn) {
+					matchBtn.click();
+					const itemLi = matchBtn.closest('.ed-seminar__item');
+					const prevEl = itemLi && itemLi.previousElementSibling;
+					const scrollTarget =
+						prevEl && prevEl.classList.contains('ed-seminar__divider') ? prevEl : itemLi;
+					if (scrollTarget) {
+						const topY = scrollTarget.getBoundingClientRect().top + window.scrollY - 24;
+						window.scrollTo({
+							top: Math.max(0, topY),
+							behavior: 'auto',
+						});
+					}
+				}
+			});
+		});
+	}
+
+	// 7. Accessible "Back to Top" button on long pages
 	if (document.documentElement.scrollHeight > 1900) {
 		const topBtn = document.createElement('button');
 		topBtn.type = 'button';
