@@ -242,10 +242,14 @@
 	// 3. Keyboard Escape closes any open WordPress navigation dropdown cleanly
 	document.addEventListener('keydown', function (e) {
 		if (e.key === 'Escape') {
-			document.querySelectorAll('.wp-block-navigation-submenu__toggle[aria-expanded="true"]').forEach(function (toggle) {
-				toggle.setAttribute('aria-expanded', 'false');
-				toggle.focus();
-			});
+			const openToggles = Array.from(document.querySelectorAll('.wp-block-navigation-submenu__toggle[aria-expanded="true"]'));
+			if (openToggles.length > 0) {
+				openToggles.forEach(function (toggle) {
+					toggle.setAttribute('aria-expanded', 'false');
+				});
+				// Return focus to the outermost visible toggle so focus never lands inside a hidden nested submenu
+				openToggles[0].focus();
+			}
 		}
 	});
 

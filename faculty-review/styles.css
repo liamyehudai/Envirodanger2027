@@ -564,13 +564,13 @@ body {
 }
 
 .task-card.is-done {
-	opacity: 0.72;
 	background: #f8fafc;
+	border-left-color: var(--p4-color);
 }
 
 .task-card.is-done .task-card__title {
 	text-decoration: line-through;
-	color: var(--muted);
+	color: var(--slate);
 }
 
 .task-card__header {
