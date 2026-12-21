@@ -313,6 +313,95 @@
 		});
 	}
 
+	// 3c. Collapsible Accordion Tree inside Mobile / Tablet Navigation Drawer
+	const navContainer = document.querySelector('.ed-nav-bar .wp-block-navigation__responsive-container');
+	if (navContainer) {
+		const dialogContent = navContainer.querySelector('.wp-block-navigation__responsive-container-content');
+		const parentItems = Array.from(navContainer.querySelectorAll('.wp-block-navigation-item.has-child'));
+		const drawerToggles = [];
+
+		if (dialogContent && parentItems.length > 0) {
+			// Add clean drawer header with Expand All / Collapse All toggle
+			const toolbar = document.createElement('div');
+			toolbar.className = 'ed-drawer-toolbar';
+
+			const heading = document.createElement('p');
+			heading.className = 'ed-drawer-toolbar__title';
+			heading.textContent = 'Browse Archive';
+			toolbar.appendChild(heading);
+
+			const expandAllBtn = document.createElement('button');
+			expandAllBtn.type = 'button';
+			expandAllBtn.className = 'ed-drawer-expand-all';
+			expandAllBtn.textContent = 'Expand all';
+			expandAllBtn.setAttribute('aria-expanded', 'false');
+			toolbar.appendChild(expandAllBtn);
+
+			dialogContent.insertBefore(toolbar, dialogContent.firstChild);
+
+			const setItemExpanded = function (item, expanded) {
+				const sub = item.querySelector(':scope > .wp-block-navigation__submenu-container');
+				const btn = item.querySelector(':scope > .ed-drawer-toggle');
+				if (!sub || !btn) return;
+				sub.classList.toggle('ed-drawer-collapsed', !expanded);
+				btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+			};
+
+			parentItems.forEach(function (item, idx) {
+				const sub = item.querySelector(':scope > .wp-block-navigation__submenu-container');
+				const link = item.querySelector(':scope > .wp-block-navigation-item__content');
+				if (!sub || !link) return;
+
+				if (!sub.id) {
+					sub.id = 'ed-drawer-sub-' + idx;
+				}
+				const labelText = (link.textContent || '').trim() || 'section';
+
+				const toggleBtn = document.createElement('button');
+				toggleBtn.type = 'button';
+				toggleBtn.className = 'ed-drawer-toggle';
+				toggleBtn.setAttribute('aria-expanded', 'false');
+				toggleBtn.setAttribute('aria-controls', sub.id);
+				toggleBtn.setAttribute('aria-label', 'Toggle ' + labelText + ' submenu');
+				toggleBtn.innerHTML =
+					'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 6 8 10.5 12.5 6"></polyline></svg>';
+
+				// Insert toggle immediately before the nested submenu list
+				item.insertBefore(toggleBtn, sub);
+				sub.classList.add('ed-drawer-collapsed');
+				drawerToggles.push({ item: item, btn: toggleBtn });
+
+				toggleBtn.addEventListener('click', function (ev) {
+					ev.preventDefault();
+					ev.stopPropagation();
+					const isNowOpen = toggleBtn.getAttribute('aria-expanded') !== 'true';
+					setItemExpanded(item, isNowOpen);
+				});
+			});
+
+			// Auto-expand the ancestry chain of the current active page so users see where they are
+			const activeLink = navContainer.querySelector('a[aria-current="page"], .current-menu-item > a');
+			if (activeLink) {
+				let cur = activeLink.closest('.wp-block-navigation-item');
+				while (cur) {
+					if (cur.classList.contains('has-child')) {
+						setItemExpanded(cur, true);
+					}
+					cur = cur.parentElement ? cur.parentElement.closest('.wp-block-navigation-item') : null;
+				}
+			}
+
+			expandAllBtn.addEventListener('click', function () {
+				const shouldExpand = expandAllBtn.getAttribute('aria-expanded') !== 'true';
+				drawerToggles.forEach(function (entry) {
+					setItemExpanded(entry.item, shouldExpand);
+				});
+				expandAllBtn.setAttribute('aria-expanded', shouldExpand ? 'true' : 'false');
+				expandAllBtn.textContent = shouldExpand ? 'Collapse all' : 'Expand all';
+			});
+		}
+	}
+
 	// 4. Progressive "On This Page" Table of Contents for long narrative pages (>= 4 H2s)
 	const mainContent = document.querySelector('.ed-main:not(.ed-main--home) .wp-block-post-content');
 	if (mainContent && !mainContent.querySelector('.ed-hub-quickjump, .ed-sitemap')) {
