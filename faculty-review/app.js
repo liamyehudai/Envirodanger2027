@@ -48,6 +48,21 @@
 			recommendedAction: 'Log into Stony Brook ArcGIS StoryMaps (100307566_StonyBrook) to add alt text across the Port Arthur chapters, and tell Liam whether to remove or replace the duplicate "(Copy) (Copy)" embed on Assignment 1.'
 		},
 		{
+			id: 'p2-port-arthur-2026-pdf-word-export',
+			priority: 'p2',
+			category: 'Media & Archive',
+			owner: 'Faculty / Author',
+			report: 'ADA Title II & PDF Audit',
+			title: 'Port Arthur Survey White Paper (June 2026 Draft PDF): Re-Export Tagged PDF From Word Source (or Publish as Web Page)',
+			summary: 'The live PDF embedded on /what-do-residents-think-about-living-in-port-arthur-a-survey/ (Revised-Draft-of-White-Paper-on-Survey-Results-completed-6-29-2026.pdf) was originally exported without Word tags; baseline structural tags, metadata, and bookmarks were added programmatically, but native Word heading/table/chart tags are recommended for this active 2026 report.',
+			pages: ['/what-do-residents-think-about-living-in-port-arthur-a-survey/'],
+			details: [
+				'Unlike the December 2025 white paper (which retained native Word headings, 16 chart alt texts, and table scopes), the June 2026 revised draft PDF was saved as an untagged print/export PDF.',
+				'Quickest fix (~10 minutes): open the June 2026 .docx in Microsoft Word, confirm Heading 1/2/3 styles + chart Alt Text, and use File → Save As → PDF ("Best for electronic distribution and accessibility") — or send the .docx to Liam to publish directly as a WCAG 2.1 AA WordPress page + tagged PDF download.'
+			],
+			recommendedAction: 'Re-export the June 2026 Port Arthur Survey White Paper from Microsoft Word as a Tagged PDF (or share the .docx so it can be published directly as an accessible web page alongside the PDF).'
+		},
+		{
 			id: 'p2-arcgis-summaries-and-eeaap-review',
 			priority: 'p2',
 			category: 'Broken Maps & Links',
