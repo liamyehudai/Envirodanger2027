@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Port Arthur ArcGIS StoryMaps — Individual ADA Compliance Fixes (Collection + 9 Chapters)</title>
+	<meta name="description" content="Complete item-by-item ADA Title II and WCAG 2.1 Level AA remediation checklist for the Port Arthur ArcGIS StoryMap Collection (1504468681ff4b71b1e24dfaa4cc6604) and all 9 attached chapters." />
+	<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to individual ADA fixes</a>
+
+	<nav class="top-utility-nav" aria-label="Related project pages">
+		<div class="container top-utility-nav__inner">
+			<div class="top-utility-nav__links">
+				<a href="../faculty-review/">&larr; Faculty Review Checklist</a>
+				<a href="../ada-summary/">ADA Compliance Summary</a>
+				<a href="../">Envirodangers Site</a>
+			</div>
+			<a class="top-utility-nav__external" href="https://storymaps.arcgis.com/collections/1504468681ff4b71b1e24dfaa4cc6604" target="_blank" rel="noopener noreferrer">
+				Open Port Arthur StoryMap Collection &#8599;
+			</a>
+		</div>
+	</nav>
+
+	<header class="app-header">
+		<div class="container app-header__inner">
+			<div class="app-header__brand">
+				<span class="app-eyebrow">Stony Brook University &middot; ADA Title II / WCAG 2.1 Level AA Audit</span>
+				<h1>Port Arthur StoryMaps &mdash; Individual ADA Fixes</h1>
+				<p class="app-subtitle">
+					Complete node-by-node accessibility audit of
+					<strong>Oil&rsquo;s History and Impacts in Port Arthur</strong>
+					(Collection <code>1504468681ff4b71b1e24dfaa4cc6604</code>) and all <strong>9 attached StoryMap chapters</strong>
+					(<code>?item=1</code> through <code>?item=9</code>), owned by Stony Brook ArcGIS account <code>100307566_StonyBrook</code>.
+				</p>
+			</div>
+
+			<div class="app-header__progress" aria-label="Remediation progress">
+				<div class="progress-ring-card">
+					<div class="progress-numbers">
+						<span id="stat-done-count" class="progress-big">0</span>
+						<span class="progress-of">of <span id="stat-total-count">0</span> fixed</span>
+					</div>
+					<div class="progress-bar-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar" aria-label="StoryMap ADA remediation completion percentage">
+						<div class="progress-bar-fill" id="progress-bar-fill"></div>
+					</div>
+					<p class="progress-meta" id="progress-meta-text">0% fixed &middot; saved locally in this browser</p>
+				</div>
+			</div>
+		</div>
+	</header>
+
+	<section class="category-strip" aria-label="Filter by issue category">
+		<div class="container category-strip__grid" id="category-strip-grid"></div>
+	</section>
+
+	<main id="main-content" class="container app-main">
+		<section class="guidance-grid" aria-label="How to apply fixes and platform scope">
+			<details class="guidance-card">
+				<summary class="guidance-card__summary">
+					<span>How to Fix Each Issue Inside ArcGIS StoryMaps Builder (<code>100307566_StonyBrook</code>)</span>
+				</summary>
+				<div class="guidance-card__body">
+					<ol class="howto-list">
+						<li><strong>Log in &amp; open the chapter:</strong> Sign in at <a href="https://storymaps.arcgis.com/" target="_blank" rel="noopener noreferrer">storymaps.arcgis.com &#8599;</a> using Stony Brook ArcGIS account <code>100307566_StonyBrook</code>, or click any chapter&rsquo;s <em>Direct StoryMap</em> link below and choose <strong>Edit story</strong>.</li>
+						<li><strong>Images &amp; Maps (Alt Text &mdash; SC 1.1.1):</strong> Hover over the image, WebMap, Express Map, or Map Tour &rarr; click the <strong>Options (gear)</strong> icon &rarr; open the <strong>Properties</strong> tab &rarr; paste text into <strong>Alternative text</strong> (use the <em>Copy suggested text</em> button on each card, then verify against the thumbnail) &rarr; <strong>Save</strong>.</li>
+						<li><strong>YouTube Videos (Captions &mdash; SC 1.2.1 / 1.2.2):</strong> Open the video in YouTube Studio &rarr; <strong>Subtitles</strong> &rarr; upload reviewed, punctuated, speaker-diarized <code>.srt</code>/<code>.vtt</code> captions (the 6 Witness Seminar clips currently have auto-captions only; Item 7&rsquo;s Harvey flood time-lapse has 0 caption tracks and needs a descriptive text alternative).</li>
+						<li><strong>Headings, Lists &amp; Tables (SC 1.3.1):</strong> Use StoryMaps&rsquo; native <strong>Heading 1/2/3</strong> (without skipping levels), native <strong>Bulleted/Numbered Lists</strong> (replace Item 9&rsquo;s pasted <code>&bull;</code> paragraphs), and fill in Row 1, Column 1 of Item 3&rsquo;s 1936 Voter Rolls table.</li>
+						<li><strong>Links (SC 2.4.4):</strong> Replace vague phrases (<em>&ldquo;can be found here&rdquo;</em>) and raw <code>https://...</code> URLs with descriptive link titles, and repair or archive the 14 confirmed dead external links (404 / 500 / 2025 federal takedowns).</li>
+						<li><strong>Publish:</strong> Click <strong>Publish</strong> in StoryMaps Builder so changes immediately appear inside the Collection and on Envirodangers 2027 embeds.</li>
+					</ol>
+				</div>
+			</details>
+
+			<details class="guidance-card guidance-card--platform">
+				<summary class="guidance-card__summary">
+					<span>Author-Fixable Content vs. Esri Platform Shell Limitations (Live Playwright Scan)</span>
+				</summary>
+				<div class="guidance-card__body">
+					<p>
+						In addition to auditing all 10 published JSON trees (Collection + Items 1&ndash;9), we ran a live automated
+						<code>axe-core</code> (WCAG 2.1 AA) scan on the rendered ArcGIS StoryMaps pages. Three viewer-shell issues come
+						from Esri&rsquo;s own software code and cannot be edited by Stony Brook authors:
+					</p>
+					<ul class="platform-list">
+						<li><strong>Collection viewer iframes (<code>frame-title</code>):</strong> Esri&rsquo;s Collection shell embeds each chapter inside an <code>&lt;iframe&gt;</code> without a <code>title</code> attribute.</li>
+						<li><strong>Sidecar / Swipe widget roles (<code>aria-required-parent</code>):</strong> Esri&rsquo;s interactive Swipe/Sidecar navigation controls render ARIA tab elements outside a <code>tablist</code> container.</li>
+						<li><strong>ArcGIS WebMap map-control icons (<code>button-name</code>):</strong> Certain built-in ArcGIS map widget icon buttons lack accessible names.</li>
+					</ul>
+					<p class="platform-note">
+						<strong>Why this matters:</strong> Fixing the author-controlled items below (alt text on all 147 photos &amp; 116 maps, reviewed captions on 7 videos, heading/list/table semantics, and descriptive working links) brings every editable element into WCAG 2.1 AA alignment, while Esri&rsquo;s viewer-shell limitations are documented in Stony Brook&rsquo;s ArcGIS <a href="../ada-summary/">ADA Compliance Summary &amp; EEAAP</a>.
+					</p>
+				</div>
+			</details>
+		</section>
+
+		<section class="chapter-picker" aria-label="Filter by StoryMap chapter">
+			<div class="chapter-picker__head">
+				<h2>Chapters in Collection (Cover + Items 1&ndash;9)</h2>
+				<span class="chapter-picker__hint">Select any chapter to focus on its individual fixes</span>
+			</div>
+			<div class="chapter-grid" id="chapter-grid"></div>
+		</section>
+
+		<section id="active-chapter-banner" class="chapter-banner" hidden aria-live="polite"></section>
+
+		<section class="controls-panel" aria-label="Search, filter, and export fixes">
+			<div class="controls-row controls-row--primary">
+				<div class="control-group control-group--search">
+					<label for="search-input">Search fixes, captions, map names, URLs, or WCAG criteria</label>
+					<input id="search-input" type="search" placeholder="e.g. Walter Umphrey, Voter Rolls, Harvey, Redlining, 404, SC 1.3.1..." autocomplete="off" />
+				</div>
+
+				<div class="control-group">
+					<label for="severity-filter">Severity</label>
+					<select id="severity-filter">
+						<option value="all">All Severities</option>
+						<option value="critical">Critical (Missing Alt / Dead Links / Video / Table)</option>
+						<option value="high">High (Maps / Heading Skips / Lists / Vague Links)</option>
+						<option value="medium">Medium (Prose Headings / Raw URLs / Theme)</option>
+						<option value="polish">Polish (Typos / Credits URLs / Thumbnails)</option>
+					</select>
+				</div>
+
+				<div class="control-group">
+					<label for="status-filter">Status</label>
+					<select id="status-filter">
+						<option value="all">All Statuses</option>
+						<option value="open">Remaining (Not Fixed)</option>
+						<option value="done">Fixed Only</option>
+					</select>
+				</div>
+			</div>
+
+			<div class="controls-row controls-row--secondary">
+				<div class="controls-toggles">
+					<label class="toggle-check">
+						<input type="checkbox" id="sink-done-toggle" checked />
+						<span>Move fixed items to bottom</span>
+					</label>
+					<label class="toggle-check">
+						<input type="checkbox" id="show-thumbs-toggle" checked />
+						<span>Show ArcGIS photo thumbnails</span>
+					</label>
+					<button type="button" class="btn btn--ghost btn--sm" id="reset-filters-btn">Clear Filters</button>
+				</div>
+
+				<div class="controls-actions">
+					<button type="button" class="btn btn--secondary btn--sm" id="export-md-btn">Export Checklist (.md)</button>
+					<button type="button" class="btn btn--secondary btn--sm" id="export-json-btn">Save Backup (.json)</button>
+					<label class="btn btn--secondary btn--sm file-upload-btn">
+						Load Backup
+						<input type="file" id="import-json-input" accept="application/json,.json" hidden />
+					</label>
+					<button type="button" class="btn btn--secondary btn--sm" id="print-btn">Print / PDF</button>
+				</div>
+			</div>
+		</section>
+
+		<div class="results-bar">
+			<p id="results-live-status" role="status" aria-live="polite">Loading audit items&hellip;</p>
+			<div class="results-bar__right">
+				<span id="copy-live-status" class="copy-toast" role="status" aria-live="polite"></span>
+				<button type="button" class="btn-link-danger" id="reset-progress-btn">Reset All Checkboxes</button>
+			</div>
+		</div>
+
+		<div id="issue-list" class="issue-list" aria-label="Individual StoryMap ADA fixes"></div>
+
+		<div id="pagination-bar" class="pagination-bar" hidden>
+			<button type="button" class="btn btn--primary" id="show-more-btn">Show More Fixes</button>
+			<button type="button" class="btn btn--secondary" id="show-all-btn">Show All Matching Fixes</button>
+		</div>
+
+		<div id="empty-state" class="empty-state" hidden>
+			<h2>No matching ADA fixes</h2>
+			<p>Try clearing your search text or changing the chapter, category, severity, or status filter.</p>
+			<button type="button" class="btn btn--primary" id="empty-reset-btn">Show All Fixes</button>
+		</div>
+	</main>
+
+	<footer class="app-footer">
+		<div class="container">
+			<p>
+				<strong>Stories of Environmental and Climate Justice</strong> &middot; Port Arthur ArcGIS StoryMaps ADA Remediation Checklist &middot;
+				Progress &amp; notes save automatically in your browser (use <em>Save Backup (.json)</em> to transfer between computers).
+				<a href="../faculty-review/">Return to Faculty Review Checklist</a> &middot; <a href="../accessibility/">Accessibility Statement</a>.
+			</p>
+		</div>
+	</footer>
+
+	<script src="./audit-data.js"></script>
+	<script src="./app.js"></script>
+</body>
+</html>

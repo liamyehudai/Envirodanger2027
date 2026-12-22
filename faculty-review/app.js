@@ -30,8 +30,12 @@
 			category: 'Broken Maps & Links',
 			owner: 'Faculty / Author',
 			report: 'ADA Title II & ArcGIS Audit',
-			title: 'Port Arthur ArcGIS StoryMaps: Add Media Alt Text in Esri & Fix Duplicate "(Copy) (Copy)" Embed on Assignment 1',
-			summary: 'Port Arthur’s embedded ArcGIS StoryMaps (owned by Stony Brook ArcGIS account 100307566_StonyBrook) need an in-Esri alt-text/contrast pass for ADA Title II, and Assignment 1 currently embeds a duplicate draft copy.',
+			title: 'Port Arthur ArcGIS StoryMaps (9 Chapters): Fix Individual ADA Issues in Esri & Confirm Duplicate "(Copy) (Copy)" Embed on Assignment 1',
+			summary: 'Full node-by-node audit of Oil’s History and Impacts in Port Arthur (1504468681ff4b71b1e24dfaa4cc6604, Cover + ?item=1 through ?item=9) found 454 individual author-fixable ADA items inside Stony Brook ArcGIS account 100307566_StonyBrook — plus a duplicate draft embed on Assignment 1.',
+			companionLink: {
+				label: 'Open Port Arthur StoryMaps Individual ADA Fixes Checklist (454 Fixes across 9 Chapters) →',
+				href: '../storymap-ada-audit/'
+			},
 			pages: [
 				'/beamont-port-arthur-texas-and-the-petrochemical-industry/',
 				'/oils-history-and-impacts-in-port-arthur/',
@@ -40,12 +44,12 @@
 				'/storymaps/'
 			],
 			details: [
-				'Because ArcGIS StoryMaps are narrative essays with photographs and maps, blind/screen-reader users can read them smoothly once media Alternative Text is added inside the StoryMaps builder (storymaps.arcgis.com).',
-				'Action inside Stony Brook ArcGIS Online (100307566_StonyBrook): open the 5-chapter Port Arthur collection (1504468681ff4b71b1e24dfaa4cc6604) plus standalone stories 51d71e20... ("Accumulating Impacts up to 1960s") and b408e12d... ("Air Pollution"); add alt text to every photo, express map, and embedded map; run the StoryMaps Theme Contrast Checker; verify captions on embedded media.',
+				'Dedicated item-by-item checklist live at /storymap-ada-audit/ — filterable by chapter (Collection Cover + Items 1–9) and issue type, with ArcGIS image thumbnails and 1-click Copy buttons for suggested alt text.',
+				'Breakdown across the 9 chapters (1504468681ff4b71b1e24dfaa4cc6604): 147 of 149 images missing alt text (+ 1 typo "Afred Dominic"), 116 interactive maps/swipes/express maps missing alt text (including raw GIS filename captions like CountyAndCities, RedidLandUseMap, LEFT/RIGHT, RacialDemog), 7 YouTube videos needing reviewed captions or text description (6 Witness Seminar clips with ASR auto-captions only + Item 7 Harvey flood time-lapse with 0 captions), 52 heading/list/table semantic issues (including Item 3’s 1936 Voter Rolls empty <th> cell & "1.036" typo, and Item 9’s 8 pasted ● Unicode bullets), and 14 confirmed dead external links (404/500/2025 federal NCA5 takedowns).',
 				'Duplicate draft spotted on Assignment 1 (/part-1-jim-crow-roots-of-port-arthurs-environmental-inequalities/): Embed #2 points to c4ec26532b4d4359a532f2eec4498de4, titled "(Copy) (Copy) Accumulating Impacts up to 1960s" in ArcGIS Online — confirm whether to remove it or replace it with the intended chapter.',
-				'WordPress-side wrapper titles, plain-language chapter summaries, and full-screen links are already completed in the repo (see docs/arcgis-ada-eeaap.md).'
+				'WordPress-side wrapper titles, plain-language chapter summaries, and full-screen links are already completed in the repo (see /ada-summary/ and docs/arcgis-ada-eeaap.md).'
 			],
-			recommendedAction: 'Log into Stony Brook ArcGIS StoryMaps (100307566_StonyBrook) to add alt text across the Port Arthur chapters, and tell Liam whether to remove or replace the duplicate "(Copy) (Copy)" embed on Assignment 1.'
+			recommendedAction: 'Use the Port Arthur StoryMaps Individual ADA Fixes Checklist (../storymap-ada-audit/) while logged into Stony Brook ArcGIS StoryMaps (100307566_StonyBrook) to check off each chapter’s fixes, and tell Liam whether to remove or replace the duplicate "(Copy) (Copy)" embed on Assignment 1.'
 		},
 		{
 			id: 'p2-port-arthur-2026-pdf-word-export',
@@ -812,6 +816,12 @@
 		const pages = Array.isArray(task.pages) ? task.pages : [];
 		const details = Array.isArray(task.details) ? task.details : [];
 
+		const companionHtml = task.companionLink
+			? `<div class="task-card__companion">
+				<a class="companion-cta" href="${esc(task.companionLink.href)}">${esc(task.companionLink.label)}</a>
+			</div>`
+			: '';
+
 		const pagesHtml = pages.length
 			? `<div class="task-card__pages" aria-label="Affected website pages">
 				${pages
@@ -866,6 +876,7 @@
 					</div>
 					<h3 class="task-card__title">${esc(task.title)}</h3>
 					<p class="task-card__summary">${esc(task.summary)}</p>
+					${companionHtml}
 					${pagesHtml}
 				</div>
 

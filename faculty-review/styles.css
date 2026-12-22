@@ -949,6 +949,67 @@ body {
 	margin: 0;
 }
 
+/* ── Companion Audit Links (Header & Task Cards) ────────────────────────── */
+.header-companion-links {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.55rem;
+	margin-top: 0.9rem;
+}
+
+.companion-link {
+	display: inline-flex;
+	align-items: center;
+	font-size: 0.84rem;
+	font-weight: 700;
+	color: #ffffff;
+	background: rgba(255, 255, 255, 0.12);
+	border: 1px solid rgba(255, 255, 255, 0.34);
+	border-radius: 6px;
+	padding: 0.36rem 0.72rem;
+	text-decoration: none;
+	transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.companion-link:hover {
+	background: rgba(255, 255, 255, 0.22);
+	text-decoration: underline;
+}
+
+.companion-link--featured {
+	background: #fde047;
+	color: #0b2035;
+	border-color: #fde047;
+}
+
+.companion-link--featured:hover {
+	background: #fef08a;
+	color: #0b2035;
+}
+
+.task-card__companion {
+	margin: 0.55rem 0 0.35rem;
+}
+
+.companion-cta {
+	display: inline-flex;
+	align-items: center;
+	font-size: 0.86rem;
+	font-weight: 700;
+	color: #ffffff;
+	background: var(--p1-color);
+	border: 1px solid var(--p1-dark);
+	border-radius: 6px;
+	padding: 0.42rem 0.82rem;
+	text-decoration: none;
+}
+
+.companion-cta:hover {
+	background: var(--p1-dark);
+	text-decoration: underline;
+}
+
 /* ── Responsive Breakpoints ─────────────────────────────────────────────── */
 @media (max-width: 960px) {
 	.priority-strip__grid {
