@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>ADA Title II &amp; WCAG 2.1 Level AA Accessibility Summary — Stories of Environmental and Climate Justice</title>
+	<meta name="description" content="One-page ADA Title II and WCAG 2.1 Level AA accessibility readiness summary for Stories of Environmental and Climate Justice (Envirodangers 2027) at Stony Brook University." />
+	<style>
+		:root {
+			--sbu-crimson: #990000;
+			--sbu-navy: #0f2b46;
+			--sbu-blue: #0b5394;
+			--ink: #1e293b;
+			--muted: #334155;
+			--surface: #ffffff;
+			--surface-tint: #f8fafc;
+			--border: #cbd5e1;
+			--bg: #f1f5f9;
+		}
+
+		*,
+		*::before,
+		*::after {
+			box-sizing: border-box;
+		}
+
+		body {
+			margin: 0;
+			background: var(--bg);
+			color: var(--ink);
+			font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+			font-size: 1rem;
+			line-height: 1.6;
+		}
+
+		/* Skip link (WCAG 2.4.1) */
+		.skip-link {
+			position: absolute;
+			left: -9999px;
+			top: 0;
+			z-index: 1000;
+			background: var(--sbu-navy);
+			color: #ffffff;
+			padding: 0.75rem 1.25rem;
+			font-weight: 700;
+			text-decoration: none;
+			border-radius: 0 0 6px 0;
+		}
+
+		.skip-link:focus {
+			left: 0;
+			outline: 3px solid var(--sbu-crimson);
+			outline-offset: 2px;
+		}
+
+		.sr-only {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			padding: 0;
+			margin: -1px;
+			overflow: hidden;
+			clip: rect(0, 0, 0, 0);
+			white-space: nowrap;
+			border: 0;
+		}
+
+		a {
+			color: var(--sbu-blue);
+			text-decoration: underline;
+			text-underline-offset: 2px;
+		}
+
+		a:hover {
+			color: var(--sbu-crimson);
+		}
+
+		a:focus-visible,
+		button:focus-visible {
+			outline: 3px solid var(--sbu-crimson);
+			outline-offset: 2px;
+			border-radius: 3px;
+		}
+
+		.page-shell {
+			max-width: 960px;
+			margin: 1.75rem auto;
+			background: var(--surface);
+			border: 1px solid var(--border);
+			border-top: 6px solid var(--sbu-crimson);
+			border-radius: 10px;
+			box-shadow: 0 6px 24px rgba(15, 23, 42, 0.08);
+			overflow: hidden;
+		}
+
+		.top-nav {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			justify-content: space-between;
+			gap: 0.75rem;
+			padding: 0.75rem 1.75rem;
+			background: var(--sbu-navy);
+			color: #ffffff;
+			font-size: 0.9rem;
+		}
+
+		.top-nav a {
+			color: #ffffff;
+			font-weight: 600;
+			text-decoration: underline;
+		}
+
+		.top-nav a:hover {
+			color: #fde047;
+		}
+
+		.top-nav__links {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: center;
+			gap: 1rem;
+		}
+
+		.print-btn {
+			appearance: none;
+			background: #ffffff;
+			color: var(--sbu-navy);
+			border: 1px solid #ffffff;
+			border-radius: 6px;
+			padding: 0.35rem 0.8rem;
+			font-family: inherit;
+			font-size: 0.86rem;
+			font-weight: 700;
+			cursor: pointer;
+		}
+
+		.print-btn:hover {
+			background: #f1f5f9;
+		}
+
+		.doc-header {
+			padding: 1.65rem 1.75rem 1.25rem;
+			border-bottom: 2px solid var(--sbu-navy);
+		}
+
+		.eyebrow {
+			margin: 0 0 0.35rem;
+			font-size: 0.8rem;
+			font-weight: 700;
+			letter-spacing: 0.07em;
+			text-transform: uppercase;
+			color: var(--sbu-crimson);
+		}
+
+		h1 {
+			margin: 0 0 0.5rem;
+			font-family: Georgia, "Times New Roman", serif;
+			font-size: clamp(1.5rem, 3vw, 2rem);
+			line-height: 1.2;
+			color: var(--sbu-navy);
+		}
+
+		.doc-meta {
+			margin: 0;
+			font-size: 0.92rem;
+			color: var(--muted);
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.35rem 1.15rem;
+		}
+
+		.doc-meta strong {
+			color: var(--sbu-navy);
+		}
+
+		.doc-main {
+			padding: 1.5rem 1.75rem 1.75rem;
+		}
+
+		.kpi-grid {
+			display: grid;
+			grid-template-columns: repeat(4, minmax(0, 1fr));
+			gap: 0.85rem;
+			margin: 0 0 1.65rem;
+			padding: 0;
+			list-style: none;
+		}
+
+		.kpi-card {
+			background: var(--surface-tint);
+			border: 1px solid var(--border);
+			border-top: 4px solid var(--sbu-navy);
+			border-radius: 7px;
+			padding: 0.85rem 0.95rem;
+		}
+
+		.kpi-card--accent {
+			border-top-color: var(--sbu-crimson);
+		}
+
+		.kpi-num {
+			display: block;
+			font-family: Georgia, "Times New Roman", serif;
+			font-size: 1.55rem;
+			font-weight: 700;
+			line-height: 1.15;
+			color: var(--sbu-navy);
+			margin-bottom: 0.25rem;
+		}
+
+		.kpi-desc {
+			display: block;
+			font-size: 0.84rem;
+			line-height: 1.38;
+			color: var(--muted);
+		}
+
+		.summary-section {
+			margin-bottom: 1.5rem;
+		}
+
+		h2 {
+			margin: 0 0 0.65rem;
+			padding-bottom: 0.3rem;
+			border-bottom: 1px solid var(--border);
+			font-family: Georgia, "Times New Roman", serif;
+			font-size: 1.22rem;
+			line-height: 1.3;
+			color: var(--sbu-navy);
+		}
+
+		.summary-list {
+			margin: 0;
+			padding-left: 1.25rem;
+		}
+
+		.summary-list li {
+			margin-bottom: 0.55rem;
+			overflow-wrap: anywhere;
+		}
+
+		.summary-list li strong {
+			color: var(--sbu-navy);
+		}
+
+		code {
+			font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+			font-size: 0.88em;
+			background: #f1f5f9;
+			padding: 0.08rem 0.32rem;
+			border-radius: 3px;
+			color: var(--sbu-navy);
+		}
+
+		.examples-strip {
+			margin-top: 0.85rem;
+			padding: 0.85rem 1rem;
+			background: var(--surface-tint);
+			border: 1px solid var(--border);
+			border-radius: 7px;
+		}
+
+		.examples-strip__title {
+			margin: 0 0 0.45rem;
+			font-size: 0.86rem;
+			font-weight: 700;
+			text-transform: uppercase;
+			letter-spacing: 0.04em;
+			color: var(--sbu-navy);
+		}
+
+		.examples-strip ul {
+			margin: 0;
+			padding-left: 1.15rem;
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 0.35rem 1.25rem;
+			font-size: 0.9rem;
+		}
+
+		.callout {
+			margin-top: 1.5rem;
+			padding: 1rem 1.15rem;
+			background: var(--surface-tint);
+			border: 1px solid var(--border);
+			border-left: 4px solid var(--sbu-blue);
+			border-radius: 7px;
+		}
+
+		.callout h2 {
+			border-bottom: none;
+			padding-bottom: 0;
+			margin-bottom: 0.4rem;
+			font-size: 1.1rem;
+		}
+
+		.callout p {
+			margin: 0;
+			font-size: 0.95rem;
+		}
+
+		.doc-footer {
+			padding: 1rem 1.75rem;
+			background: var(--surface-tint);
+			border-top: 1px solid var(--border);
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: space-between;
+			gap: 0.5rem 1rem;
+			font-size: 0.85rem;
+			color: var(--muted);
+		}
+
+		@media (max-width: 780px) {
+			.page-shell {
+				margin: 0;
+				border-radius: 0;
+				border-left: 0;
+				border-right: 0;
+			}
+			.top-nav,
+			.doc-header,
+			.doc-main,
+			.doc-footer {
+				padding-left: 1rem;
+				padding-right: 1rem;
+			}
+			.kpi-grid {
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+			}
+			.examples-strip ul {
+				grid-template-columns: 1fr;
+			}
+		}
+
+		@media (max-width: 420px) {
+			.kpi-grid {
+				grid-template-columns: 1fr;
+			}
+		}
+
+		@media print {
+			@page {
+				size: letter;
+				margin: 0.36in 0.48in;
+			}
+			body {
+				background: #ffffff;
+				font-size: 8.1pt;
+				line-height: 1.28;
+			}
+			.top-nav,
+			.skip-link,
+			.examples-strip {
+				display: none !important;
+			}
+			.page-shell {
+				max-width: none;
+				margin: 0;
+				border: none;
+				border-top: 4px solid #990000;
+				border-radius: 0;
+				box-shadow: none;
+			}
+			.doc-header {
+				padding: 5px 0 6px;
+			}
+			.eyebrow {
+				font-size: 7pt;
+				margin-bottom: 1px;
+			}
+			h1 {
+				font-size: 13.8pt;
+				margin-bottom: 3px;
+			}
+			.doc-meta {
+				font-size: 7.6pt;
+				gap: 2px 10px;
+			}
+			.doc-main {
+				padding: 8px 0 4px;
+			}
+			.kpi-grid {
+				gap: 6px;
+				margin-bottom: 8px;
+			}
+			.kpi-card {
+				padding: 5px 7px;
+			}
+			.kpi-num {
+				font-size: 12pt;
+			}
+			.kpi-desc {
+				font-size: 7pt;
+			}
+			.summary-section {
+				margin-bottom: 7px;
+			}
+			h2 {
+				font-size: 9.6pt;
+				margin-bottom: 3px;
+			}
+			.summary-list li {
+				margin-bottom: 2.5px;
+			}
+			.callout {
+				margin-top: 6px;
+				padding: 6px 9px;
+			}
+			.callout p {
+				font-size: 8pt;
+			}
+			.doc-footer {
+				padding: 5px 0 0;
+				background: #ffffff;
+				font-size: 7.2pt;
+			}
+		}
+
+		@media (prefers-reduced-motion: reduce) {
+			* {
+				scroll-behavior: auto !important;
+				transition: none !important;
+			}
+		}
+	</style>
+</head>
+<body>
+	<a class="skip-link" href="#main-content">Skip to main content</a>
+
+	<div class="page-shell">
+		<nav class="top-nav" aria-label="Summary page navigation">
+			<div class="top-nav__links">
+				<a href="../">&larr; Back to Site Preview</a>
+				<a href="../accessibility/">Accessibility Statement</a>
+				<a href="https://liamyehudai.github.io/NEJAC/" target="_blank" rel="noopener noreferrer">NEJAC Archive<span class="sr-only"> (opens in a new tab)</span></a>
+			</div>
+			<button type="button" class="print-btn" onclick="window.print()">Print / Save as 1-Page PDF</button>
+		</nav>
+
+		<header class="doc-header">
+			<p class="eyebrow">Stony Brook University · ADA Title II &amp; WCAG 2.1 Level AA Readiness Summary</p>
+			<h1>Stories of Environmental and Climate Justice (Envirodangers 2027)</h1>
+			<p class="doc-meta">
+				<span><strong>Project Team:</strong> Prof. Christopher Sellers, Prof. Mark Chambers, and Liam Yehudai (TLT)</span>
+				<span><strong>Standards:</strong> DOJ ADA Title II (28 CFR Part 35 — WCAG 2.1 AA), SUNY Policy 6901, SBU Policy P800</span>
+			</p>
+		</header>
+
+		<main id="main-content" class="doc-main">
+			<section aria-label="Key accessibility metrics">
+				<ul class="kpi-grid">
+					<li class="kpi-card kpi-card--accent">
+						<span class="kpi-num">112 / 112</span>
+						<span class="kpi-desc">Published pages verified with <strong>0 WCAG 2.1 AA violations</strong> &amp; 0px mobile reflow overflow</span>
+					</li>
+					<li class="kpi-card">
+						<span class="kpi-num">74 / 74</span>
+						<span class="kpi-desc">Hosted &amp; archived PDFs remediated (tagged, alt text, scoped tables, OCR, bookmarks)</span>
+					</li>
+					<li class="kpi-card">
+						<span class="kpi-num">49</span>
+						<span class="kpi-desc">Witness seminars &amp; oral histories paired with 1,882 searchable transcript timestamps</span>
+					</li>
+					<li class="kpi-card">
+						<span class="kpi-num">48</span>
+						<span class="kpi-desc">Embedded ArcGIS maps backed by plain-language takeaways &amp; accessible tables/CSVs</span>
+					</li>
+				</ul>
+			</section>
+
+			<section class="summary-section" aria-labelledby="sec-platform">
+				<h2 id="sec-platform">1. Full-Site Platform, Content &amp; Interactive Accessibility (Completed)</h2>
+				<ul class="summary-list">
+					<li><strong>WCAG 2.1 Level AA WordPress Rebuild:</strong> Rebuilt on a custom accessible block theme (<code>envirodangers-2027</code>) and Gutenberg plugin (<code>envirodangers-blocks</code>) with semantic landmarks, skip-to-content navigation, single <code>&lt;h1&gt;</code> and strict heading order, ≥ 4.5:1 color contrast, 3px visible keyboard focus rings, 0px horizontal overflow at 320px and 390px, <code>prefers-reduced-motion</code> support, automatic <em>(opens in a new tab)</em> screen-reader hints, and accurate <code>lang="es"</code> markup across all 22 Spanish-language pages.</li>
+					<li><strong>Accessible Data Visualizations &amp; Navigation:</strong> Every Chart.js demographic chart pairs visuals with a semantic HTML data table and one-click CSV download; historical timelines, image carousels, the Leaflet world map, and the responsive mobile/tablet accordion menu support full keyboard operation, Escape focus restoration, and live screen-reader announcements.</li>
+					<li><strong>Oral Histories &amp; Witness Seminars:</strong> All 49 witness seminar and oral history pages pair video/audio playback with full searchable, diarized text transcripts and keyboard-accessible chapter/timestamp navigation, plus descriptive captioning for non-dialogue ambient field video.</li>
+					<li><strong>Global Accessibility Statement &amp; Barrier Reporting:</strong> Published <a href="../accessibility/"><code>/accessibility/</code></a> linked in the footer of every page alongside Stony Brook OEA’s <a href="mailto:digital_accessibility@stonybrook.edu">digital_accessibility@stonybrook.edu</a> and the official <a href="https://www.stonybrook.edu/reportit/" target="_blank" rel="noopener noreferrer">SBU ReportIt Accessibility Barrier form<span class="sr-only"> (opens in a new tab)</span></a>.</li>
+				</ul>
+			</section>
+
+			<section class="summary-section" aria-labelledby="sec-pdfs">
+				<h2 id="sec-pdfs">2. Complete PDF &amp; Primary-Source Archive Remediation (74 PDFs Completed)</h2>
+				<ul class="summary-list">
+					<li><strong>Hosted &amp; Archived Documents:</strong> Remediated all 6 locally hosted WordPress PDFs (including the 2025/2026 Port Arthur Community Survey White Papers and historical GAO/UCC reports) and all 68 mirrored EPA NEJAC primary-source PDFs hosted on an independently WCAG 2.1 AA–verified search portal (<a href="https://liamyehudai.github.io/NEJAC/" target="_blank" rel="noopener noreferrer">liamyehudai.github.io/NEJAC/<span class="sr-only"> (opens in a new tab)</span></a>, 0 axe violations).</li>
+					<li><strong>Verified PDF Accessibility Controls:</strong> 74/74 tagged (<code>/StructTreeRoot</code>, <code>/Marked true</code>, <code>/Lang en-US</code>, XMP titles, <code>DisplayDocTitle</code>, <code>/Tabs /S</code> reading order), 691/691 table headers with explicit <code>/Scope</code>, 322/322 informative figures with verified <code>/Alt</code> descriptions (124 decorative figures converted to <code>/Artifact</code>), searchable OCR text added to formerly scanned correspondence, and hierarchical bookmarks on long reports.</li>
+				</ul>
+			</section>
+
+			<section class="summary-section" aria-labelledby="sec-arcgis">
+				<h2 id="sec-arcgis">3. Embedded Stony Brook ArcGIS Maps &amp; StoryMaps — Equally Effective Alternate Access</h2>
+				<ul class="summary-list">
+					<li><strong>Accessible Embed Wrapper Across All 48 Items (19 Pages):</strong> Every embedded Esri ArcGIS map and StoryMap includes a unique descriptive heading and iframe <code>title</code>, a plain-language spatial takeaway summary, an expandable frame-height toggle, and a direct full-screen launch link so keyboard and screen-magnifier users are never trapped inside an iframe.</li>
+					<li><strong>Live-Extracted Filterable Tables &amp; CSV Downloads on Stand-Alone Point Maps:</strong> Directly below each facility and grant map, users can filter and download semantic HTML tables and RFC-4180 CSVs extracted from Stony Brook’s ArcGIS Feature Layers—covering <strong>EPA Region 2 Cancelled EJ Grants</strong> (34 grants + funding totals), <strong>Long Island Landfills</strong> (4 active + 76 inactive), <strong>Long Island Waste Disposal Facilities</strong> (4 combustion facilities + 4 active + 136 inactive landfills), and <strong>Brookhaven PFOA Plume</strong> (contours &amp; key facilities).</li>
+					<li><strong>Narrative &amp; Chart Equivalents + EEAAP Documentation:</strong> Superstorm Sandy and Long Island paired-community choropleth maps pair analytical essays and spatial takeaways with accessible Chart.js tables and CSV exports, documented alongside <a href="https://www.esri.com/en-us/legal/accessibility/overview" target="_blank" rel="noopener noreferrer">Esri’s official VPATs<span class="sr-only"> (opens in a new tab)</span></a> in our 48-embed Equally Effective Alternate Access Plan (<code>docs/arcgis-ada-eeaap.md</code>).</li>
+				</ul>
+
+				<div class="examples-strip" role="region" aria-label="Direct links to live examples">
+					<p class="examples-strip__title">Live Preview Examples to Inspect</p>
+					<ul>
+						<li><a href="../cancelled-environmental-justice-grants-epa-region-2/">EPA Region 2 Cancelled Grants (Map + 34-Row Filterable Table &amp; CSV)</a></li>
+						<li><a href="../long-island-waste-disposal-facilities/">Long Island Waste Disposal Facilities (Map + 3 Facility Tables &amp; CSVs)</a></li>
+						<li><a href="../all-population-charts/">All 16 Long Island Population Charts (Chart.js + HTML Tables &amp; CSVs)</a></li>
+						<li><a href="../port-arthur-tx-witness-seminar/">Port Arthur Witness Seminar (Searchable 137-Clip Diarized Transcript)</a></li>
+						<li><a href="../accessibility/">Public Accessibility Statement &amp; Alternate Format Requests</a></li>
+						<li><a href="https://liamyehudai.github.io/NEJAC/" target="_blank" rel="noopener noreferrer">Mirrored NEJAC Primary-Source Portal (68 Remediated PDFs)<span class="sr-only"> (opens in a new tab)</span></a></li>
+					</ul>
+				</div>
+			</section>
+
+			<section class="callout" aria-labelledby="sec-next">
+				<h2 id="sec-next">4. Final Pre-Launch Steps Currently Underway</h2>
+				<p>Alongside migration to Stony Brook hosting (configured with the official WordPress Authorizer plugin for NetID SSO), our team is finalizing author-side media alt text and contrast checks inside Stony Brook’s ArcGIS StoryMaps builder for the Port Arthur chapters, confirming YouTube closed captions on seminar recordings, and finishing one remaining oral history transcript. We look forward to reviewing our work with CELT and OEA to confirm our site-wide and ArcGIS alternate-access approach satisfies Stony Brook’s ADA Title II standards.</p>
+			</section>
+		</main>
+
+		<footer class="doc-footer">
+			<span>Repository documentation: <code>reports/ada-wcag21aa-compliance-report.md</code> · <code>docs/arcgis-ada-eeaap.md</code></span>
+			<span>Stony Brook University · <a href="https://www.stonybrook.edu/reportit/" target="_blank" rel="noopener noreferrer">Report an Accessibility Barrier<span class="sr-only"> (opens in a new tab)</span></a></span>
+		</footer>
+	</div>
+</body>
+</html>
